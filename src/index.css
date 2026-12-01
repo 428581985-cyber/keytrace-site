@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle engineering dot matrix */
+.bg-dot-matrix {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Physical mechanical keycap feel */
+.keycap-btn {
+  box-shadow: var(--shadow-keycap);
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 140ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.keycap-btn:hover {
+  transform: translateY(-1px);
+}
+
+.keycap-btn:active,
+.keycap-btn[data-pressed="true"] {
+  transform: translateY(2px);
+  box-shadow: var(--shadow-keycap-pressed);
+}
+
+/* Primary emerald CTA with subtle specular top edge */
+.cta-primary {
+  background: linear-gradient(180deg, var(--accent-emerald) 0%, var(--accent-emerald-deep) 100%);
+  color: #062118;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), filter 140ms ease, box-shadow 140ms ease;
+}
+
+[data-theme="light"] .cta-primary {
+  color: #ffffff;
+}
+
+.cta-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.cta-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Custom sleek scrollbar for tall screenshot viewport */
+.showcase-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.showcase-scroll::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+.showcase-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

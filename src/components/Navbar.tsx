@@ -1,0 +1,114 @@
+import { Github, Languages, MessageSquarePlus, Moon, Sun } from "lucide-react";
+import type { Theme } from "../hooks/useTheme";
+import { useI18n } from "../i18n";
+
+interface NavbarProps {
+  theme: Theme;
+  onToggleTheme: () => void;
+  onOpenFeedback: () => void;
+}
+
+export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
+  const { copy, toggleLocale } = useI18n();
+
+  const links = [
+    { href: "#attribution", label: copy.nav.attribution },
+    { href: "#practice", label: copy.nav.practice },
+    { href: "#privacy", label: copy.nav.privacy },
+    { href: "#showcase", label: copy.nav.showcase },
+    { href: "#download", label: copy.nav.download },
+  ];
+
+  return (
+    <header
+      className="sticky top-0 z-40 border-b backdrop-blur-md"
+      style={{
+        backgroundColor: "var(--bg-glass)",
+        borderColor: "var(--border-subtle)",
+      }}
+    >
+      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6">
+        <a href="#top" className="flex items-center gap-2.5 shrink-0 group">
+          <img
+            src="/keytrace.svg"
+            alt="KeyTrace"
+            className="h-7 w-7 rounded-[2px] transition-transform duration-150 group-hover:scale-105"
+          />
+          <span className="font-semibold tracking-tight text-base text-[var(--text-primary)]">
+            KeyTrace
+          </span>
+        </a>
+
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
+          {links.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="whitespace-nowrap rounded-[2px] px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={toggleLocale}
+            className="keycap-btn inline-flex h-8 sm:h-9 items-center gap-1 rounded-[2px] border px-2 sm:px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            style={{
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-subtle)",
+            }}
+            aria-label="Toggle language"
+          >
+            <Languages className="h-3.5 w-3.5" />
+            <span className="font-mono">{copy.nav.langSwitch}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="keycap-btn inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-[2px] border text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            style={{
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-subtle)",
+            }}
+            title={theme === "dark" ? copy.nav.themeToLight : copy.nav.themeToDark}
+            aria-label={theme === "dark" ? copy.nav.themeToLight : copy.nav.themeToDark}
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+
+          <a
+            href="https://github.com/428581985-cyber/keytrace"
+            target="_blank"
+            rel="noreferrer"
+            className="keycap-btn hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-[2px] border text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            style={{
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-subtle)",
+            }}
+            aria-label="GitHub"
+          >
+            <Github className="h-4 w-4" />
+          </a>
+
+          <button
+            type="button"
+            onClick={onOpenFeedback}
+            className="keycap-btn inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-[2px] border px-2.5 sm:px-3.5 text-xs sm:text-sm font-medium whitespace-nowrap"
+            style={{
+              backgroundColor: "var(--accent-emerald-soft)",
+              borderColor: "var(--accent-emerald-border)",
+              color: "var(--accent-emerald)",
+            }}
+          >
+            <MessageSquarePlus className="h-3.5 w-3.5" />
+            <span>{copy.nav.feedback}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}

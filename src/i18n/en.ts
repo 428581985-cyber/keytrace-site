@@ -1,0 +1,211 @@
+import type { SiteCopy } from "./zh";
+
+export const enCopy: SiteCopy = {
+  nav: {
+    attribution: "Attribution",
+    practice: "Web Trainer",
+    privacy: "Privacy",
+    showcase: "Screens",
+    download: "Quick Start",
+    feedback: "Feedback",
+    themeToLight: "Switch to light theme",
+    themeToDark: "Switch to dark theme",
+    langSwitch: "中文",
+  },
+  hero: {
+    badge: "Pinyin · Shuangpin · English · Code  |  Windows Local-First",
+    titleLine1: "Find the weak keys",
+    titleLine2: "typing drills never see",
+    subtitle:
+      "Record everyday typing, filter out edits and thinking pauses, and feed only your real bottlenecks into targeted practice.",
+    primaryCta: "Quick Start",
+    secondaryCta: "Why It Works",
+    pillars: [
+      { title: "100% Offline", desc: "Everything stays on your own disk" },
+      { title: "Smart Backspace Filter", desc: "Separates real slips from mind changes" },
+      { title: "Every Mode Covered", desc: "Pinyin · Shuangpin · English · Code" },
+    ],
+  },
+  hud: {
+    title: "Live Key Test",
+    idleHint: "Type any key",
+    iki: "Gap",
+    sessionKeys: "Count",
+    minimize: "Hide",
+    restore: "Live Key",
+  },
+  attribution: {
+    title: "Not every Backspace means you missed a key",
+    subtitle:
+      "Accuracy in practice tools often lies. KeyTrace separates four common kinds of Backspace so only genuine weak keys enter your drills.",
+    hoverHint: "Hover or click each row for details",
+    rows: [
+      {
+        title: "Genuine finger slip",
+        verdict: "✓ Counted",
+        tone: "coral",
+        detail: "Deleted and immediately replaced with a different character in place — boosted in your next practice drill.",
+      },
+      {
+        title: "Changed your mind",
+        verdict: "✕ Ignored",
+        tone: "emerald",
+        detail: "Deleting brackets while rewriting code or rephrasing a sentence never pollutes your weak-key rank.",
+      },
+      {
+        title: "Stopped to think",
+        verdict: "✕ No false pause",
+        tone: "blue",
+        detail: "Adapts to how fast you personally press each key, so thinking pauses don't look like clumsy fingers.",
+      },
+      {
+        title: "Wrong IME candidate",
+        verdict: "↔ Tracked separately",
+        tone: "amber",
+        detail: "Mistyped candidate numbers after spelling correctly are tracked on their own without hurting key accuracy.",
+      },
+    ],
+  },
+  practice: {
+    title: "Built to fix what ordinary typing sites miss",
+    subtitle: "No static word lists or blind repetition — every session targets your real bottlenecks.",
+    hoverHint: "Hover or click each item for details",
+    items: [
+      {
+        title: "Daily slip-ups become tonight's lesson",
+        tag: "Real-World Loop",
+        desc: "Keys you stumble on while chatting or coding all day become top priority when you open the trainer.",
+      },
+      {
+        title: "Chinese, Code, and Numbers built in",
+        tag: "Every Mode",
+        desc: "Goes beyond English: supports Full Pinyin & Shuangpin (with initials and finals trained separately), 13 coding languages, and realistic numbers.",
+      },
+      {
+        title: "Unlock one key at a time",
+        tag: "Step by Step",
+        desc: "Master a handful of core keys first before adding new ones, so muscle memory locks in without overwhelm.",
+      },
+      {
+        title: "More drills for slower keys",
+        tag: "Adaptive",
+        desc: "Spots the keys dragging down your rhythm and weaves them straight into natural phrases instead of static word lists.",
+      },
+      {
+        title: "Speed, accuracy, and consistency all count",
+        tag: "True Mastery",
+        desc: "No green badge from a lucky streak — rusty keys automatically cycle back for a quick refresher.",
+      },
+      {
+        title: "100% local, zero ads or clutter",
+        tag: "Focused",
+        desc: "No cloud accounts, no popups, no distractions — built strictly for focused 10-minute sessions.",
+      },
+    ],
+  },
+  privacy: {
+    title: "Our Privacy Promise",
+    items: [
+      {
+        title: "100% offline, never uploaded",
+        desc: "All data stays strictly on your hard drive. No accounts, no cloud sync, works completely offline.",
+      },
+      {
+        title: "Skips passwords & sensitive apps",
+        desc: "Automatically pauses inside password managers, password fields, and protected windows.",
+      },
+      {
+        title: "Optional key-position-only mode",
+        desc: "Turn off text capture anytime in settings to keep only key locations and timing intervals.",
+      },
+      {
+        title: "Instant pause & open source",
+        desc: "Never auto-starts by default. Hit one shortcut to pause immediately, and inspect every line on GitHub.",
+      },
+    ],
+    avNote:
+      "About antivirus alerts: because KeyTrace measures global keystrokes locally, some antivirus tools may flag it. The entire codebase is open source with zero network uploads — inspect or build it yourself anytime.",
+  },
+  showcase: {
+    title: "Real Product Tour",
+    wheelHint: "Click right rail or buttons to switch",
+    prevBtn: "Prev",
+    nextBtn: "Next",
+    tabs: [
+      {
+        id: "monitor",
+        label: "Keyboard Monitor",
+        anchors: [
+          { id: "summary", num: "01", label: "Daily & Total" },
+          { id: "weak", num: "02", label: "Top 12 Weak Keys" },
+          { id: "apps", num: "03", label: "By Application" },
+          { id: "corrections", num: "04", label: "Recent Corrections" },
+        ],
+      },
+      {
+        id: "profile",
+        label: "Profile (CN / EN / Code)",
+        anchors: [
+          { id: "summary", num: "01", label: "All-Time & Today" },
+          { id: "mastery", num: "02", label: "Key Mastery" },
+          { id: "trends", num: "03", label: "Speed Trends" },
+          { id: "calendar", num: "04", label: "Activity Calendar" },
+        ],
+      },
+      {
+        id: "desktop",
+        label: "Desktop & Mini HUD",
+        anchors: [
+          { id: "native", num: "01", label: "Desktop & Mini HUD" },
+        ],
+      },
+    ],
+  },
+  download: {
+    title: "Quick Start",
+    copyCmd: "Copy",
+    copiedCmd: "Copied",
+    downloadZip: "Download Windows ZIP",
+    openReleases: "GitHub Releases",
+    sourceCode: "Source Code",
+  },
+  feedbackModal: {
+    title: "Send Feedback",
+    subtitle: "No sign-in required — share an idea or issue directly and it will enter our public tracker.",
+    categoryLabel: "Category",
+    categories: {
+      bug: "Bug",
+      feature: "Feature",
+      ime: "IME Support",
+      other: "Other",
+    },
+    titleLabel: "Title *",
+    titlePlaceholder: "e.g. Support custom candidate keys for Sogou Full Pinyin",
+    imeLabel: "Your IME / Setup (optional)",
+    imePlaceholder: "e.g. Microsoft Pinyin + VS Code",
+    bodyLabel: "Details *",
+    bodyPlaceholder: "Describe what happened or what you'd like to see (please omit private info)...",
+    contactLabel: "Contact (optional)",
+    contactPlaceholder: "Email / GitHub handle (optional)",
+    submit: "Submit Feedback",
+    submitting: "Submitting...",
+    successTitle: "Feedback received",
+    successDesc: "Thank you! Your feedback is now tracked on our public list.",
+    viewIssue: "View Issue",
+    close: "Close",
+    fallbackGithub: "Open on GitHub",
+    errors: {
+      invalid_title: "Please enter a title between 3 and 120 characters.",
+      invalid_body: "Please write at least 8 characters.",
+      rate_limited: "Too many submissions right now. Please try again in 10 minutes.",
+      server_not_configured: "Preview mode: backend token is not configured locally yet.",
+      generic: "Submission failed. Please try again later.",
+    },
+  },
+  footer: {
+    tagline: "Windows local-first keystroke attribution & adaptive typing trainer.",
+    copyright: "KeyTrace · 100% Local-First · Open Source (MIT & AGPL-3.0)",
+    feedback: "Feedback",
+    releases: "Releases",
+  },
+};

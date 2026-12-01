@@ -1,0 +1,81 @@
+import { ExternalLink, MessageSquarePlus } from "lucide-react";
+import { useI18n } from "../i18n";
+
+interface FooterProps {
+  onOpenFeedback: () => void;
+}
+
+export function Footer({ onOpenFeedback }: FooterProps) {
+  const { copy } = useI18n();
+
+  return (
+    <footer
+      className="border-t py-12"
+      style={{
+        backgroundColor: "var(--bg-surface)",
+        borderColor: "var(--border-subtle)",
+      }}
+    >
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2.5">
+              <img src="/keytrace.svg" alt="KeyTrace" className="h-6 w-6 rounded-[2px]" />
+              <span className="font-semibold text-base text-[var(--text-primary)]">KeyTrace</span>
+            </div>
+            <p className="text-sm text-[var(--text-secondary)]">{copy.footer.tagline}</p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5 text-sm text-[var(--text-secondary)]">
+            <a
+              href="https://github.com/428581985-cyber/keytrace"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:text-[var(--text-primary)]"
+            >
+              <span>keytrace</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="https://github.com/428581985-cyber/keytrace-web"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:text-[var(--text-primary)]"
+            >
+              <span>keytrace-web</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="https://github.com/428581985-cyber/keytrace/releases"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:text-[var(--text-primary)]"
+            >
+              <span>{copy.footer.releases}</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <button
+              type="button"
+              onClick={onOpenFeedback}
+              className="keycap-btn inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-sm font-medium text-[var(--text-primary)]"
+              style={{
+                backgroundColor: "var(--bg-elevated)",
+                borderColor: "var(--border-strong)",
+              }}
+            >
+              <MessageSquarePlus className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
+              <span>{copy.footer.feedback}</span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          className="mt-8 border-t pt-6 text-sm text-[var(--text-muted)]"
+          style={{ borderColor: "var(--border-subtle)" }}
+        >
+          {copy.footer.copyright}
+        </div>
+      </div>
+    </footer>
+  );
+}

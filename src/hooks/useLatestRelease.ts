@@ -1,0 +1,93 @@
+import { useEffect, useState } from "react";
+
+export interface ReleaseInfo {
+  tagName: string;
+  publishedAt: string | null;
+  releaseUrl: string;
+  zipAssetName: string | null;
+  zipDownloadUrl: string | null;
+  zipSizeMb: string | null;
+  isFallback: boolean;
+}
+
+const FALLBACK_RELEASE: ReleaseInfo = {
+  tagName: "latest",
+  publishedAt: null,
+  releaseUrl: "https://github.com/428581985-cyber/keytrace/releases",
+  zipAssetName: null,
+  zipDownloadUrl: null,
+  zipSizeMb: null,
+  isFallback: true,
+};
+
+interface GitHubAsset {
+  name?: string;
+  browser_download_url?: string;
+  size?: number;
+}
+
+interface GitHubReleaseResponse {
+  tag_name?: string;
+  published_at?: string;
+  html_url?: string;
+  assets?: GitHubAsset[];
+}
+
+export function useLatestRelease() {
+  const [release, setRelease] = useState<ReleaseInfo>(FALLBACK_RELEASE);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchRelease() {
+      try {
+        const res = await fetch(
+          "https://api.github.com/repos/428581985-cyber/keytrace/releases/latest",
+          {
+            headers: { Accept: "application/vnd.github+json" },
+            signal: controller.signal,
+          },
+        );
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const data = (await res.json()) as GitHubReleaseResponse;
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        const zipAsset =
+          assets.find(
+            (a) =>
+              typeof a.name === "string" &&
+              a.name.toLowerCase().endsWith(".zip") &&
+              a.name.toLowerCase().includes("win"),
+          ) ??
+          assets.find(
+            (a) => typeof a.name === "string" && a.name.toLowerCase().endsWith(".zip"),
+          );
+
+        setRelease({
+          tagName: data.tag_name ?? "latest",
+          publishedAt: data.published_at ? data.published_at.slice(0, 10) : null,
+          releaseUrl:
+            data.html_url ?? "https://github.com/428581985-cyber/keytrace/releases",
+          zipAssetName: zipAsset?.name ?? null,
+          zipDownloadUrl: zipAsset?.browser_download_url ?? null,
+          zipSizeMb:
+            typeof zipAsset?.size === "number"
+              ? (zipAsset.size / (1024 * 1024)).toFixed(1)
+              : null,
+          isFallback: false,
+        });
+      } catch {
+        setRelease(FALLBACK_RELEASE);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    void fetchRelease();
+    return () => controller.abort();
+  }, []);
+
+  return { release, loading };
+}
