@@ -81,18 +81,15 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const category =
     typeof payload.category === "string" && VALID_CATEGORIES.has(payload.category)
       ? payload.category
-      : "other";
-  const title = typeof payload.title === "string" ? payload.title.trim() : "";
+      : null;
+  const rawTitle = typeof payload.title === "string" ? payload.title.trim() : "";
   const body = typeof payload.body === "string" ? payload.body.trim() : "";
   const contact = typeof payload.contact === "string" ? payload.contact.trim() : "";
   const imeOrMode =
     typeof payload.imeOrMode === "string" ? payload.imeOrMode.trim() : "";
   const locale = payload.locale === "en" ? "en" : "zh";
 
-  if (title.length < 3 || title.length > 120) {
-    return jsonResponse({ ok: false, error: "invalid_title" }, 400);
-  }
-  if (body.length < 8 || body.length > 3000) {
+  if (body.length < 4 || body.length > 3000) {
     return jsonResponse({ ok: false, error: "invalid_body" }, 400);
   }
 
@@ -102,18 +99,30 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   }
 
   const repo = env.FEEDBACK_REPO?.trim() || "428581985-cyber/keytrace-web";
-  const meta = CATEGORY_LABELS[category];
-  const issueTitle = `${meta.prefix} ${title}`;
+  const firstLine =
+    body
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .find(Boolean) ?? body;
+  const derivedTitle =
+    rawTitle.length >= 3
+      ? rawTitle.slice(0, 120)
+      : firstLine.length > 48
+        ? `${firstLine.slice(0, 48)}…`
+        : firstLine;
+  const meta = category ? CATEGORY_LABELS[category] : null;
+  const issueTitle = `${meta ? meta.prefix : "[Feedback]"} ${derivedTitle}`;
+  const labels = meta ? ["user-feedback", meta.label] : ["user-feedback"];
 
   const issueLines = [
     body,
     "",
     "---",
-    "**Submitted via keytrace-site (guest feedback)**",
-    `- Category: \`${category}\``,
+    "**Submitted via keytrace.me (guest feedback)**",
     `- Locale: \`${locale}\``,
+    category ? `- Category: \`${category}\`` : null,
     imeOrMode ? `- Input / Mode: ${imeOrMode.slice(0, 120)}` : null,
-    contact ? `- Contact (optional): ${contact.slice(0, 120)}` : null,
+    contact ? `- Contact: ${contact.slice(0, 120)}` : null,
   ].filter(Boolean);
 
   try {
@@ -129,12 +138,15 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       body: JSON.stringify({
         title: issueTitle,
         body: issueLines.join("\n"),
-        labels: ["user-feedback", meta.label],
+        labels,
       }),
     });
 
     if (!ghRes.ok) {
-      return jsonResponse({ ok: false, error: "github_api_error" }, 502);
+      return jsonResponse(
+        { ok: false, error: "github_api_error", status: ghRes.status },
+        502,
+      );
     }
 
     const created = (await ghRes.json()) as { html_url?: string; number?: number };

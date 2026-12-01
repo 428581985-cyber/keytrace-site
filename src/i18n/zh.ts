@@ -85,17 +85,6 @@ export interface SiteCopy {
   feedbackModal: {
     title: string;
     subtitle: string;
-    categoryLabel: string;
-    categories: {
-      bug: string;
-      feature: string;
-      ime: string;
-      other: string;
-    };
-    titleLabel: string;
-    titlePlaceholder: string;
-    imeLabel: string;
-    imePlaceholder: string;
     bodyLabel: string;
     bodyPlaceholder: string;
     contactLabel: string;
@@ -108,7 +97,6 @@ export interface SiteCopy {
     close: string;
     fallbackGithub: string;
     errors: {
-      invalid_title: string;
       invalid_body: string;
       rate_limited: string;
       server_not_configured: string;
@@ -291,22 +279,11 @@ export const zhCopy: SiteCopy = {
   },
   feedbackModal: {
     title: "意见反馈",
-    subtitle: "无需登录账号，直接写下建议或问题，提交后将自动同步至开发清单。",
-    categoryLabel: "反馈类型",
-    categories: {
-      bug: "问题反馈",
-      feature: "功能建议",
-      ime: "输入法适配",
-      other: "其他交流",
-    },
-    titleLabel: "一句话标题 *",
-    titlePlaceholder: "例如：希望支持某款全拼输入法的选字识别",
-    imeLabel: "你的输入法 / 常用场景（选填）",
-    imePlaceholder: "例如：微软全拼 + VS Code",
-    bodyLabel: "详细说明 *",
-    bodyPlaceholder: "请描述你遇到的情况或期待的功能（请勿包含个人隐私信息）...",
+    subtitle: "无需登录账号，直接写下想法或遇到的问题。",
+    bodyLabel: "你的建议 / 遇到的问题 *",
+    bodyPlaceholder: "随便说几句就行：想要什么功能、哪里不好用、什么输入法有问题...",
     contactLabel: "联系方式（选填）",
-    contactPlaceholder: "邮箱 / 微信号 / GitHub（可留空）",
+    contactPlaceholder: "邮箱 / 微信号 / QQ / GitHub（可留空）",
     submit: "提交反馈",
     submitting: "正在提交...",
     successTitle: "已收到你的反馈",
@@ -315,10 +292,9 @@ export const zhCopy: SiteCopy = {
     close: "完成关闭",
     fallbackGithub: "去 GitHub 提交",
     errors: {
-      invalid_title: "请填写 3–120 字的标题。",
-      invalid_body: "请填写至少 8 个字的详细说明。",
+      invalid_body: "请至少写 4 个字再提交。",
       rate_limited: "提交太频繁啦，请 10 分钟后再试。",
-      server_not_configured: "当前本地预览暂未连接后端 Token，部署上线后即可直接提交。",
+      server_not_configured: "后端暂未生效 GITHUB_TOKEN，请先点左下角去 GitHub 提交。",
       generic: "提交失败，请稍后重试。",
     },
   },

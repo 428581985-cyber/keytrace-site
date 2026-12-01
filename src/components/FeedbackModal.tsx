@@ -7,15 +7,10 @@ interface FeedbackModalProps {
   onClose: () => void;
 }
 
-type Category = "bug" | "feature" | "ime" | "other";
-
 export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
   const { copy, locale } = useI18n();
   const fm = copy.feedbackModal;
 
-  const [category, setCategory] = useState<Category>("feature");
-  const [title, setTitle] = useState("");
-  const [imeOrMode, setImeOrMode] = useState("");
   const [body, setBody] = useState("");
   const [contact, setContact] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
@@ -44,11 +39,7 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
     e.preventDefault();
     setErrorMsg(null);
 
-    if (title.trim().length < 3 || title.trim().length > 120) {
-      setErrorMsg(fm.errors.invalid_title);
-      return;
-    }
-    if (body.trim().length < 8) {
+    if (body.trim().length < 4) {
       setErrorMsg(fm.errors.invalid_body);
       return;
     }
@@ -59,9 +50,6 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          category,
-          title: title.trim(),
-          imeOrMode: imeOrMode.trim(),
           body: body.trim(),
           contact: contact.trim(),
           website,
@@ -80,8 +68,6 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
           setErrorMsg(fm.errors.rate_limited);
         } else if (data.error === "server_not_configured" || res.status === 404) {
           setErrorMsg(fm.errors.server_not_configured);
-        } else if (data.error === "invalid_title") {
-          setErrorMsg(fm.errors.invalid_title);
         } else if (data.error === "invalid_body") {
           setErrorMsg(fm.errors.invalid_body);
         } else {
@@ -94,9 +80,8 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
         issueUrl: data.issueUrl ?? null,
         issueNumber: data.issueNumber ?? null,
       });
-      setTitle("");
       setBody("");
-      setImeOrMode("");
+      setContact("");
     } catch {
       setErrorMsg(fm.errors.generic);
     } finally {
@@ -193,75 +178,6 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
                 autoComplete="off"
                 value={website}
                 onChange={(e) => setWebsite(e.target.value)}
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-                {fm.categoryLabel}
-              </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {(["feature", "bug", "ime", "other"] as Category[]).map((cat) => {
-                  const active = category === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setCategory(cat)}
-                      className="rounded-[2px] border px-2.5 py-1.5 text-xs font-medium transition-colors"
-                      style={{
-                        backgroundColor: active
-                          ? "var(--accent-emerald-soft)"
-                          : "var(--bg-elevated)",
-                        borderColor: active
-                          ? "var(--accent-emerald-border)"
-                          : "var(--border-subtle)",
-                        color: active ? "var(--accent-emerald)" : "var(--text-secondary)",
-                      }}
-                    >
-                      {fm.categories[cat]}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="fb-title" className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
-                {fm.titleLabel}
-              </label>
-              <input
-                id="fb-title"
-                type="text"
-                required
-                maxLength={120}
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder={fm.titlePlaceholder}
-                className="w-full rounded-[2px] border px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-emerald)]"
-                style={{
-                  backgroundColor: "var(--bg-base)",
-                  borderColor: "var(--border-strong)",
-                }}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="fb-ime" className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
-                {fm.imeLabel}
-              </label>
-              <input
-                id="fb-ime"
-                type="text"
-                maxLength={120}
-                value={imeOrMode}
-                onChange={(e) => setImeOrMode(e.target.value)}
-                placeholder={fm.imePlaceholder}
-                className="w-full rounded-[2px] border px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-emerald)]"
-                style={{
-                  backgroundColor: "var(--bg-base)",
-                  borderColor: "var(--border-subtle)",
-                }}
               />
             </div>
 
