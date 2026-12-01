@@ -13,7 +13,7 @@ export interface ReleaseInfo {
 const FALLBACK_RELEASE: ReleaseInfo = {
   tagName: "latest",
   publishedAt: null,
-  releaseUrl: "https://github.com/428581985-cyber/keytrace/releases",
+  releaseUrl: "https://github.com/428581985-cyber/keytrace-web/releases",
   zipAssetName: null,
   zipDownloadUrl: null,
   zipSizeMb: null,
@@ -43,7 +43,7 @@ export function useLatestRelease() {
     async function fetchRelease() {
       try {
         const res = await fetch(
-          "https://api.github.com/repos/428581985-cyber/keytrace/releases/latest",
+          "https://api.github.com/repos/428581985-cyber/keytrace-web/releases/latest",
           {
             headers: { Accept: "application/vnd.github+json" },
             signal: controller.signal,
@@ -58,6 +58,11 @@ export function useLatestRelease() {
           assets.find(
             (a) =>
               typeof a.name === "string" &&
+              /^KeyTrace-Suite-.*-win-x64\.zip$/i.test(a.name),
+          ) ??
+          assets.find(
+            (a) =>
+              typeof a.name === "string" &&
               a.name.toLowerCase().endsWith(".zip") &&
               a.name.toLowerCase().includes("win"),
           ) ??
@@ -69,7 +74,7 @@ export function useLatestRelease() {
           tagName: data.tag_name ?? "latest",
           publishedAt: data.published_at ? data.published_at.slice(0, 10) : null,
           releaseUrl:
-            data.html_url ?? "https://github.com/428581985-cyber/keytrace/releases",
+            data.html_url ?? "https://github.com/428581985-cyber/keytrace-web/releases",
           zipAssetName: zipAsset?.name ?? null,
           zipDownloadUrl: zipAsset?.browser_download_url ?? null,
           zipSizeMb:
