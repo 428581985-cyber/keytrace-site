@@ -82,6 +82,20 @@ export function DownloadSection() {
           </a>
 
           <a
+            href="https://app.keytrace.me/"
+            target="_blank"
+            rel="noreferrer"
+            className="keycap-btn inline-flex items-center gap-1.5 rounded-[2px] border px-5 py-3 text-base font-medium text-[var(--text-primary)]"
+            style={{
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-strong)",
+            }}
+          >
+            <span>{copy.nav.langSwitch === "EN" ? "免下载在线练习" : "Practice Online"}</span>
+            <ExternalLink className="h-4 w-4 text-[var(--accent-emerald)]" />
+          </a>
+
+          <a
             href={release.releaseUrl}
             target="_blank"
             rel="noreferrer"
@@ -96,7 +110,7 @@ export function DownloadSection() {
           </a>
 
           <a
-            href="https://github.com/428581985-cyber/keytrace"
+            href="https://github.com/428581985-cyber/keytrace-web"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 px-2 py-2 text-base font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"

@@ -59,23 +59,25 @@ export function HeroSection({ theme }: HeroSectionProps) {
 
           <div className="mt-9 flex flex-wrap items-center gap-3.5">
             <a
-              href="#download"
+              href="https://app.keytrace.me/"
+              target="_blank"
+              rel="noreferrer"
               className="cta-primary inline-flex items-center gap-2 rounded-[2px] px-6 py-3 text-base font-semibold"
             >
-              <ArrowDownToLine className="h-4 w-4" />
-              <span>{copy.hero.primaryCta}</span>
+              <Play className="h-4 w-4" />
+              <span>{locale === "zh" ? "在线直接练习" : "Practice Online"}</span>
             </a>
 
             <a
-              href="#practice"
+              href="#download"
               className="keycap-btn inline-flex items-center gap-2 rounded-[2px] border px-5 py-3 text-base font-medium text-[var(--text-primary)]"
               style={{
                 backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--border-strong)",
               }}
             >
-              <Play className="h-4 w-4 text-[var(--accent-emerald)]" />
-              <span>{copy.hero.secondaryCta}</span>
+              <ArrowDownToLine className="h-4 w-4 text-[var(--accent-emerald)]" />
+              <span>{copy.hero.primaryCta}</span>
             </a>
           </div>
         </div>
