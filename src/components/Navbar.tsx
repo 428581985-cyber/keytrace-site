@@ -1,4 +1,9 @@
-import { Github, Languages, MessageSquarePlus, Moon, Sun } from "lucide-react";
+import { Github, Languages, MessageSquarePlus, Moon, Star, Sun } from "lucide-react";
+import {
+  formatStarCount,
+  STAR_DISPLAY_THRESHOLD,
+  useRepoStars,
+} from "../hooks/useRepoStars";
 import type { Theme } from "../hooks/useTheme";
 import { useI18n } from "../i18n";
 
@@ -10,6 +15,8 @@ interface NavbarProps {
 
 export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
   const { copy, toggleLocale } = useI18n();
+  const stars = useRepoStars();
+  const showStarCount = stars !== null && stars >= STAR_DISPLAY_THRESHOLD;
 
   const links = [
     { href: "#attribution", label: copy.nav.attribution },
@@ -81,17 +88,32 @@ export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
           </button>
 
           <a
-            href="https://github.com/428581985-cyber/keytrace"
+            href="https://github.com/428581985-cyber/keytrace-web"
             target="_blank"
             rel="noreferrer"
-            className="keycap-btn hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-[2px] border text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="keycap-btn group inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-[2px] border px-2 sm:px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap"
             style={{
               backgroundColor: "var(--bg-surface)",
               borderColor: "var(--border-subtle)",
             }}
-            aria-label="GitHub"
+            title={copy.nav.starTitle}
+            aria-label={copy.nav.starTitle}
           >
-            <Github className="h-4 w-4" />
+            <Github className="h-3.5 w-3.5 shrink-0" />
+            <Star className="h-3.5 w-3.5 shrink-0 text-amber-400/80 transition-colors group-hover:text-amber-400 group-hover:fill-amber-400" />
+            <span className="hidden sm:inline">{copy.nav.star}</span>
+            {showStarCount && (
+              <>
+                <span
+                  className="h-3.5 w-px"
+                  style={{ backgroundColor: "var(--border-strong)" }}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-[11px] tabular-nums text-[var(--text-primary)]">
+                  {formatStarCount(stars)}
+                </span>
+              </>
+            )}
           </a>
 
           <button

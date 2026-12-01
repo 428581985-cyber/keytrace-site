@@ -6,6 +6,8 @@ export interface SiteCopy {
     showcase: string;
     download: string;
     feedback: string;
+    star: string;
+    starTitle: string;
     themeToLight: string;
     themeToDark: string;
     langSwitch: string;
@@ -108,6 +110,7 @@ export interface SiteCopy {
     copyright: string;
     feedback: string;
     releases: string;
+    star: string;
   };
 }
 
@@ -119,6 +122,8 @@ export const zhCopy: SiteCopy = {
     showcase: "实机界面",
     download: "快速开始",
     feedback: "意见反馈",
+    star: "Star",
+    starTitle: "在 GitHub 上给 KeyTrace 点个 Star",
     themeToLight: "切换浅色主题",
     themeToDark: "切换深色主题",
     langSwitch: "EN",
@@ -303,5 +308,6 @@ export const zhCopy: SiteCopy = {
     copyright: "KeyTrace · 100% 本地优先 · 开源项目（MIT & AGPL-3.0）",
     feedback: "意见反馈",
     releases: "下载与版本",
+    star: "点个 Star",
   },
 };

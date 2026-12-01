@@ -1,4 +1,9 @@
-import { ExternalLink, MessageSquarePlus } from "lucide-react";
+import { ExternalLink, MessageSquarePlus, Star } from "lucide-react";
+import {
+  formatStarCount,
+  STAR_DISPLAY_THRESHOLD,
+  useRepoStars,
+} from "../hooks/useRepoStars";
 import { useI18n } from "../i18n";
 
 interface FooterProps {
@@ -7,6 +12,8 @@ interface FooterProps {
 
 export function Footer({ onOpenFeedback }: FooterProps) {
   const { copy } = useI18n();
+  const stars = useRepoStars();
+  const showStarCount = stars !== null && stars >= STAR_DISPLAY_THRESHOLD;
 
   return (
     <footer
@@ -46,13 +53,32 @@ export function Footer({ onOpenFeedback }: FooterProps) {
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <a
-              href="https://github.com/428581985-cyber/keytrace/releases"
+              href="https://github.com/428581985-cyber/keytrace-web/releases"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1 hover:text-[var(--text-primary)]"
             >
               <span>{copy.footer.releases}</span>
               <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="https://github.com/428581985-cyber/keytrace-web"
+              target="_blank"
+              rel="noreferrer"
+              className="keycap-btn group inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-sm font-medium text-[var(--text-primary)]"
+              style={{
+                backgroundColor: "var(--bg-elevated)",
+                borderColor: "var(--border-strong)",
+              }}
+              title={copy.nav.starTitle}
+            >
+              <Star className="h-3.5 w-3.5 text-amber-400 transition-colors group-hover:fill-amber-400" />
+              <span>{copy.footer.star}</span>
+              {showStarCount && (
+                <span className="font-mono text-xs text-[var(--text-secondary)]">
+                  {formatStarCount(stars)}
+                </span>
+              )}
             </a>
             <button
               type="button"

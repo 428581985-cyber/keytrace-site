@@ -8,6 +8,8 @@ export const enCopy: SiteCopy = {
     showcase: "Screens",
     download: "Quick Start",
     feedback: "Feedback",
+    star: "Star",
+    starTitle: "Star KeyTrace on GitHub",
     themeToLight: "Switch to light theme",
     themeToDark: "Switch to dark theme",
     langSwitch: "中文",
@@ -195,5 +197,6 @@ export const enCopy: SiteCopy = {
     copyright: "KeyTrace · 100% Local-First · Open Source (MIT & AGPL-3.0)",
     feedback: "Feedback",
     releases: "Releases",
+    star: "Star on GitHub",
   },
 };
