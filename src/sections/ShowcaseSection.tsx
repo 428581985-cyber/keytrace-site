@@ -42,11 +42,11 @@ function getSliceSrc(
 ): string {
   if (tabId === "desktop") {
     return anchorId === "hud-demo"
-      ? "/screenshots/mini-hud-demo.gif"
+      ? "/screenshots/mini-hud-demo.mp4"
       : "/screenshots/desktop-main-hud-dark.webp";
   }
   if (tabId === "profile" && anchorId === "shuangpin-demo") {
-    return "/screenshots/web-trainer-demo.gif";
+    return "/screenshots/web-trainer-demo.mp4";
   }
   return `/screenshots/showcase-${tabId}-${anchorId}-${locale}-${theme}.webp`;
 }
@@ -55,7 +55,7 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
   const { copy, locale } = useI18n();
   const s = copy.showcase;
 
-  const [activeTabId, setActiveTabId] = useState<"monitor" | "profile" | "desktop">("monitor");
+  const [activeTabId, setActiveTabId] = useState<"monitor" | "profile" | "desktop">("desktop");
   const [activePanelIdx, setActivePanelIdx] = useState(0);
   const [animateSlide, setAnimateSlide] = useState(false);
   const [stageWidth, setStageWidth] = useState(0);
@@ -113,8 +113,10 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
     if (!isNearShowcase) return;
     const preloaded: HTMLImageElement[] = [];
     for (const a of tab.anchors) {
+      const src = getSliceSrc(tab.id, a.id, locale, theme);
+      if (src.endsWith(".mp4")) continue;
       const img = new Image();
-      img.src = getSliceSrc(tab.id, a.id, locale, theme);
+      img.src = src;
       preloaded.push(img);
     }
     return () => {
@@ -272,15 +274,30 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
                       style={{ aspectRatio: `${w} / ${h}` }}
                     >
                       {isNearShowcase && (
-                        <img
-                          src={src}
-                          width={w}
-                          height={h}
-                          loading={idx === clampedIdx ? "eager" : "lazy"}
-                          decoding="async"
-                          alt={`${tab.label} - ${anchor.label}`}
-                          className="w-full h-full block object-cover"
-                        />
+                        src.endsWith(".mp4") ? (
+                          <video
+                            src={src}
+                            width={w}
+                            height={h}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="auto"
+                            aria-label={`${tab.label} - ${anchor.label}`}
+                            className="w-full h-full block object-cover"
+                          />
+                        ) : (
+                          <img
+                            src={src}
+                            width={w}
+                            height={h}
+                            loading={idx === clampedIdx ? "eager" : "lazy"}
+                            decoding="async"
+                            alt={`${tab.label} - ${anchor.label}`}
+                            className="w-full h-full block object-cover"
+                          />
+                        )
                       )}
                     </div>
                   );

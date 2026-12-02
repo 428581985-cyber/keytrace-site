@@ -160,14 +160,14 @@ export const enCopy: SiteCopy = {
           { id: "mastery", num: "02", label: "Key Mastery" },
           { id: "trends", num: "03", label: "Speed Trends" },
           { id: "calendar", num: "04", label: "Activity Calendar" },
-          { id: "shuangpin-demo", num: "05", label: "Live Shuangpin Practice (GIF)" },
+          { id: "shuangpin-demo", num: "05", label: "Live Shuangpin Practice" },
         ],
       },
       {
         id: "desktop",
         label: "Desktop & Mini HUD",
         anchors: [
-          { id: "hud-demo", num: "01", label: "Mini HUD Live Demo (GIF)" },
+          { id: "hud-demo", num: "01", label: "Mini HUD Live Demo" },
           { id: "native", num: "02", label: "Desktop Main Window" },
         ],
       },

@@ -1,5 +1,4 @@
 import { ArrowDownToLine, Play } from "lucide-react";
-import { useEffect, useState } from "react";
 import type { Theme } from "../hooks/useTheme";
 import { useI18n } from "../i18n";
 
@@ -9,16 +8,6 @@ interface HeroSectionProps {
 
 export function HeroSection({ theme }: HeroSectionProps) {
   const { copy, locale } = useI18n();
-  const [mountedThemes, setMountedThemes] = useState<Set<Theme>>(() => new Set([theme]));
-
-  useEffect(() => {
-    setMountedThemes((prev) => {
-      if (prev.has(theme)) return prev;
-      const next = new Set(prev);
-      next.add(theme);
-      return next;
-    });
-  }, [theme]);
 
   return (
     <section
@@ -118,25 +107,20 @@ export function HeroSection({ theme }: HeroSectionProps) {
             boxShadow: "var(--shadow-stage)",
           }}
         >
-          <div className="relative aspect-[16/9] w-full bg-[#121212]">
-            {(["dark", "light"] as const).map((imgTheme) => {
-              if (!mountedThemes.has(imgTheme)) return null;
-              const isActive = theme === imgTheme;
-              return (
-                <img
-                  key={`${locale}-${imgTheme}`}
-                  src={`/screenshots/hero-practice-${locale}-${imgTheme}.webp`}
-                  width={2720}
-                  height={1530}
-                  fetchPriority={isActive ? "high" : "low"}
-                  loading="eager"
-                  decoding="async"
-                  alt={imgTheme === "dark" ? "KeyTrace Web Dark Mode" : "KeyTrace Web Light Mode"}
-                  className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300"
-                  style={{ opacity: isActive ? 1 : 0 }}
-                />
-              );
-            })}
+          <div className="relative aspect-[824/456] w-full bg-[#121212]">
+            <video
+              src="/screenshots/web-trainer-demo.mp4"
+              poster={`/screenshots/hero-practice-${locale}-${theme}.webp`}
+              width={824}
+              height={456}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              aria-label="KeyTrace Web Adaptive Shuangpin Live Demo"
+              className="block h-full w-full object-cover"
+            />
           </div>
         </div>
       </div>
