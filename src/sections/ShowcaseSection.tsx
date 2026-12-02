@@ -19,6 +19,7 @@ const SLICE_DIMENSIONS: Record<string, { zh: Dimensions; en: Dimensions }> = {
   "profile-mastery": { zh: [1604, 1550], en: [1604, 1550] },
   "profile-trends": { zh: [1604, 1852], en: [1604, 1852] },
   "profile-calendar": { zh: [1604, 1312], en: [1604, 1312] },
+  "profile-shuangpin-demo": { zh: [824, 456], en: [824, 456] },
   "desktop-hud-demo": { zh: [1200, 500], en: [1200, 500] },
   "desktop-native": { zh: [1232, 588], en: [1232, 588] },
 };
@@ -43,6 +44,9 @@ function getSliceSrc(
     return anchorId === "hud-demo"
       ? "/screenshots/mini-hud-demo.gif"
       : "/screenshots/desktop-main-hud-dark.webp";
+  }
+  if (tabId === "profile" && anchorId === "shuangpin-demo") {
+    return "/screenshots/web-trainer-demo.gif";
   }
   return `/screenshots/showcase-${tabId}-${anchorId}-${locale}-${theme}.webp`;
 }

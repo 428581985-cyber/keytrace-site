@@ -160,6 +160,7 @@ export const enCopy: SiteCopy = {
           { id: "mastery", num: "02", label: "Key Mastery" },
           { id: "trends", num: "03", label: "Speed Trends" },
           { id: "calendar", num: "04", label: "Activity Calendar" },
+          { id: "shuangpin-demo", num: "05", label: "Live Shuangpin Practice (GIF)" },
         ],
       },
       {

@@ -302,6 +302,7 @@ export const zhCopy: SiteCopy = {
           { id: "mastery", num: "02", label: "键位掌握度" },
           { id: "trends", num: "03", label: "速度趋势图" },
           { id: "calendar", num: "04", label: "点位与日历" },
+          { id: "shuangpin-demo", num: "05", label: "网页双拼实机演示" },
         ],
       },
       {
