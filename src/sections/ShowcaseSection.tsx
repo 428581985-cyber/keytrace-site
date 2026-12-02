@@ -19,6 +19,7 @@ const SLICE_DIMENSIONS: Record<string, { zh: Dimensions; en: Dimensions }> = {
   "profile-mastery": { zh: [1604, 1550], en: [1604, 1550] },
   "profile-trends": { zh: [1604, 1852], en: [1604, 1852] },
   "profile-calendar": { zh: [1604, 1312], en: [1604, 1312] },
+  "desktop-hud-demo": { zh: [1200, 500], en: [1200, 500] },
   "desktop-native": { zh: [1232, 588], en: [1232, 588] },
 };
 
@@ -39,7 +40,9 @@ function getSliceSrc(
   theme: Theme,
 ): string {
   if (tabId === "desktop") {
-    return "/screenshots/desktop-main-hud-dark.webp";
+    return anchorId === "hud-demo"
+      ? "/screenshots/mini-hud-demo.gif"
+      : "/screenshots/desktop-main-hud-dark.webp";
   }
   return `/screenshots/showcase-${tabId}-${anchorId}-${locale}-${theme}.webp`;
 }

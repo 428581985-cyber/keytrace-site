@@ -166,7 +166,8 @@ export const enCopy: SiteCopy = {
         id: "desktop",
         label: "Desktop & Mini HUD",
         anchors: [
-          { id: "native", num: "01", label: "Desktop & Mini HUD" },
+          { id: "hud-demo", num: "01", label: "Mini HUD Live Demo (GIF)" },
+          { id: "native", num: "02", label: "Desktop Main Window" },
         ],
       },
     ],

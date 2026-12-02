@@ -308,7 +308,8 @@ export const zhCopy: SiteCopy = {
         id: "desktop",
         label: "桌面主窗 & 悬浮条",
         anchors: [
-          { id: "native", num: "01", label: "桌面主窗 & 悬浮条" },
+          { id: "hud-demo", num: "01", label: "悬浮条实时归因演示" },
+          { id: "native", num: "02", label: "桌面主窗总览" },
         ],
       },
     ],
