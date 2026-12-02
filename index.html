@@ -3,27 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KeyTrace — 找出日常打字里真正的弱键 | Windows 本地优先击键归因与自适应训练</title>
+    <title>KeyTrace — 全平台自适应打字练习 & 日常弱键归因 | 全拼 · 双拼 · 英文 · 代码</title>
     <meta
       name="description"
-      content="KeyTrace 是一款 Windows 本地优先的全局击键采集与科学错键归因引擎。支持全拼、双拼、纯英文与编程符号，100% 本地 JSONL 零上传，配合 KeyTrace Web 形成从真实工作到自适应练习的完整闭环。"
+      content="KeyTrace 网页版与 Docker 支持 macOS、Linux、Windows 全平台打开即练全拼、双拼声韵解耦、英文与 13 门代码符号；搭配 Windows 本地采集器，更能从日常打字里精准抓取真短板形成闭环。"
     />
-    <meta property="og:title" content="KeyTrace — 找出日常打字里真正的弱键" />
+    <meta property="og:title" content="KeyTrace — 全平台自适应打字练习 & 日常弱键归因" />
     <meta
       property="og:description"
-      content="Windows 本地优先全局击键采集与科学错键归因引擎。支持全拼、双拼、英文、代码符号，100% 本地不联网。"
+      content="macOS / Linux / Windows 网页与 Docker 即开即练全拼、双拼声韵解耦与 13 门代码；Windows 本地采集器更可捕获日常打字里的真弱键。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://keytrace.me/" />
-    <meta property="og:image" content="https://keytrace.me/screenshots/hero-practice-zh-dark.png" />
+    <meta property="og:image" content="https://keytrace.me/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://keytrace.me/og-cover.jpg" />
     <link rel="canonical" href="https://keytrace.me/" />
     <link rel="icon" type="image/svg+xml" href="/keytrace.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "KeyTrace",
+        "url": "https://keytrace.me/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web, Windows, macOS, Linux",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "codeRepository": "https://github.com/428581985-cyber/keytrace-web",
+        "screenshot": "https://keytrace.me/og-cover.jpg"
+      }
+    </script>
     <script>
       (function () {
         try {

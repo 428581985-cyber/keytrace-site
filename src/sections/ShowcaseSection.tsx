@@ -39,9 +39,9 @@ function getSliceSrc(
   theme: Theme,
 ): string {
   if (tabId === "desktop") {
-    return "/screenshots/desktop-main-hud-dark.png";
+    return "/screenshots/desktop-main-hud-dark.webp";
   }
-  return `/screenshots/showcase-${tabId}-${anchorId}-${locale}-${theme}.png`;
+  return `/screenshots/showcase-${tabId}-${anchorId}-${locale}-${theme}.webp`;
 }
 
 export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
@@ -52,11 +52,35 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
   const [activePanelIdx, setActivePanelIdx] = useState(0);
   const [animateSlide, setAnimateSlide] = useState(false);
   const [stageWidth, setStageWidth] = useState(0);
+  const [isNearShowcase, setIsNearShowcase] = useState(false);
 
+  const sectionRef = useRef<HTMLElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
 
   const tab = s.tabs.find((t) => t.id === activeTabId) ?? s.tabs[0];
   const clampedIdx = Math.min(activePanelIdx, tab.anchors.length - 1);
+
+  // Lazy-activate showcase image rendering & active-tab preloading only when approaching #showcase
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || isNearShowcase) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setIsNearShowcase(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsNearShowcase(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isNearShowcase]);
 
   // Measure left stage width accurately without jumping during window resize
   useEffect(() => {
@@ -77,20 +101,19 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
     return () => ro.disconnect();
   }, []);
 
-  // Preload sibling tab slices for active (locale, theme) to avoid decode flashes
+  // Once near #showcase, preload only the ACTIVE tab's slices for current (locale, theme)
   useEffect(() => {
+    if (!isNearShowcase) return;
     const preloaded: HTMLImageElement[] = [];
-    for (const t of s.tabs) {
-      for (const a of t.anchors) {
-        const img = new Image();
-        img.src = getSliceSrc(t.id, a.id, locale, theme);
-        preloaded.push(img);
-      }
+    for (const a of tab.anchors) {
+      const img = new Image();
+      img.src = getSliceSrc(tab.id, a.id, locale, theme);
+      preloaded.push(img);
     }
     return () => {
       preloaded.length = 0;
     };
-  }, [s.tabs, locale, theme]);
+  }, [isNearShowcase, tab, locale, theme]);
 
   const handleSelectTab = (id: "monitor" | "profile" | "desktop") => {
     setAnimateSlide(false);
@@ -116,12 +139,13 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
   return (
     <section
       id="showcase"
-      className="border-b py-20 sm:py-28"
+      ref={sectionRef}
+      className="border-b py-12 sm:py-24"
       style={{ borderColor: "var(--border-subtle)" }}
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.14]">
+        <div className="flex flex-wrap items-end justify-between gap-4 sm:gap-6">
+          <h2 className="text-2xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.16]">
             {s.title}
           </h2>
 
@@ -134,7 +158,7 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
                   key={t.id}
                   type="button"
                   onClick={() => handleSelectTab(t.id)}
-                  className="keycap-btn rounded-[2px] border px-4 py-2 text-sm font-semibold"
+                  className="keycap-btn rounded-[2px] border px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold"
                   style={{
                     backgroundColor: active ? "var(--accent-emerald-soft)" : "var(--bg-surface)",
                     borderColor: active ? "var(--accent-emerald-border)" : "var(--border-strong)",
@@ -148,8 +172,50 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
           </div>
         </div>
 
-        {/* 9 cols aspect-locked vertical slide track + 3 cols sticky pure navigation rail */}
-        <div className="mt-10 grid gap-6 lg:grid-cols-12 items-start">
+        {/* Mobile-first compact top slice switcher (<1024px only; avoids scrolling past tall image) */}
+        {tab.anchors.length > 1 && (
+          <div
+            className="mt-6 lg:hidden grid grid-cols-2 border-t border-l"
+            style={{
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-strong)",
+            }}
+          >
+            {tab.anchors.map((anchor, idx) => {
+              const active = idx === clampedIdx;
+              return (
+                <button
+                  key={anchor.id}
+                  type="button"
+                  aria-current={active ? "step" : undefined}
+                  onClick={() => handleStepPanel(idx)}
+                  className="flex items-center gap-2 border-r border-b px-3 py-2.5 text-left transition-colors"
+                  style={{
+                    borderColor: "var(--border-subtle)",
+                    backgroundColor: active ? "var(--bg-elevated)" : "transparent",
+                    boxShadow: active ? "inset 0 -2px 0 var(--accent-emerald)" : "none",
+                  }}
+                >
+                  <span
+                    className="font-mono text-xs font-semibold tabular-nums"
+                    style={{ color: active ? "var(--accent-emerald)" : "var(--text-muted)" }}
+                  >
+                    {anchor.num}
+                  </span>
+                  <span
+                    className="text-xs sm:text-sm font-medium truncate"
+                    style={{ color: active ? "var(--text-primary)" : "var(--text-secondary)" }}
+                  >
+                    {anchor.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* 9 cols aspect-locked vertical slide track + 3 cols sticky desktop navigation rail */}
+        <div className="mt-4 lg:mt-10 grid gap-6 lg:grid-cols-12 items-start">
           <div
             data-active-panel={activeAnchor.id}
             className="min-w-0 lg:col-span-9 border overflow-hidden"
@@ -189,7 +255,7 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
                   willChange: "transform",
                 }}
               >
-                {tab.anchors.map((anchor) => {
+                {tab.anchors.map((anchor, idx) => {
                   const [w, h] = getSliceDimensions(tab.id, anchor.id, locale);
                   const src = getSliceSrc(tab.id, anchor.id, locale, theme);
                   return (
@@ -198,15 +264,17 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
                       className="w-full overflow-hidden"
                       style={{ aspectRatio: `${w} / ${h}` }}
                     >
-                      <img
-                        src={src}
-                        width={w}
-                        height={h}
-                        loading="eager"
-                        decoding="async"
-                        alt={`${tab.label} - ${anchor.label}`}
-                        className="w-full h-full block object-cover"
-                      />
+                      {isNearShowcase && (
+                        <img
+                          src={src}
+                          width={w}
+                          height={h}
+                          loading={idx === clampedIdx ? "eager" : "lazy"}
+                          decoding="async"
+                          alt={`${tab.label} - ${anchor.label}`}
+                          className="w-full h-full block object-cover"
+                        />
+                      )}
                     </div>
                   );
                 })}
@@ -216,7 +284,7 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
             {/* Discrete stepping footer bar */}
             {tab.anchors.length > 1 && (
               <div
-                className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3 text-xs sm:text-sm"
+                className="flex flex-wrap items-center justify-between gap-3 border-t px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm"
                 style={{
                   backgroundColor: "var(--bg-elevated)",
                   borderColor: "var(--border-subtle)",
@@ -226,7 +294,7 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
                   <span className="font-mono font-semibold tabular-nums text-[var(--accent-emerald)]">
                     {activeAnchor.num} / 0{tab.anchors.length}
                   </span>
-                  <span className="text-[var(--text-muted)]">{s.wheelHint}</span>
+                  <span className="hidden sm:inline text-[var(--text-muted)]">{s.wheelHint}</span>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -263,10 +331,10 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
             )}
           </div>
 
-          {/* Right sticky pure navigation rail */}
+          {/* Desktop sticky navigation rail (hidden on mobile where top bar handles switching) */}
           <nav
             aria-label={s.title}
-            className="min-w-0 lg:col-span-3 lg:sticky lg:top-24 self-start border-y divide-y"
+            className="hidden lg:block min-w-0 lg:col-span-3 lg:sticky lg:top-24 self-start border-y divide-y"
             style={{
               backgroundColor: "var(--bg-surface)",
               borderColor: "var(--border-strong)",
@@ -280,7 +348,7 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
                   type="button"
                   aria-current={active ? "step" : undefined}
                   onClick={() => handleStepPanel(idx)}
-                  className="w-full flex items-center gap-3.5 px-4 py-4 sm:py-5 text-left transition-colors hover:bg-[var(--bg-elevated)]"
+                  className="w-full flex items-center gap-3.5 px-4 py-5 text-left transition-colors hover:bg-[var(--bg-elevated)]"
                   style={{
                     borderColor: "var(--border-subtle)",
                     backgroundColor: active ? "var(--bg-elevated)" : "transparent",
@@ -294,7 +362,7 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
                     {anchor.num}
                   </span>
                   <span
-                    className="text-base sm:text-lg font-medium"
+                    className="text-lg font-medium"
                     style={{ color: active ? "var(--text-primary)" : "var(--text-secondary)" }}
                   >
                     {anchor.label}

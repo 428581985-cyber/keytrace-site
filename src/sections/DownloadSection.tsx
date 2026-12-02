@@ -5,119 +5,295 @@ import { useI18n } from "../i18n";
 
 const SUITE_INSTALL_CMD =
   "irm https://raw.githubusercontent.com/428581985-cyber/keytrace-web/main/scripts/install-suite.ps1 | iex";
+const DOCKER_CMD = "docker compose up -d";
 
 export function DownloadSection() {
   const { copy } = useI18n();
   const d = copy.download;
   const { release } = useLatestRelease();
-  const [copiedSuite, setCopiedSuite] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<"suite" | "docker" | null>(null);
 
-  const handleCopySuite = async () => {
+  const handleCopy = async (key: "suite" | "docker", value: string) => {
     try {
-      await navigator.clipboard.writeText(SUITE_INSTALL_CMD);
-      setCopiedSuite(true);
-      setTimeout(() => setCopiedSuite(false), 1800);
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 1800);
     } catch {
-      // ignore
+      // ignore clipboard errors in restricted contexts
     }
   };
 
   return (
-    <section id="download" className="py-20 sm:py-28">
+    <section
+      id="download"
+      className="border-b py-12 sm:py-24"
+      style={{ borderColor: "var(--border-subtle)" }}
+    >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
-        <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)]">
-          {d.title}
-        </h2>
+        <div className="max-w-3xl">
+          <h2 className="text-2xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.16]">
+            {d.title}
+          </h2>
+          <p className="mt-3 sm:mt-4 text-base sm:text-xl leading-relaxed text-[var(--text-secondary)]">
+            {d.subtitle}
+          </p>
+        </div>
 
-        {/* Full-width PowerShell command bar */}
+        {/* Sharp 3-column architectural comparison */}
         <div
-          className="mt-8 min-w-0 border"
+          className="mt-7 sm:mt-10 grid grid-cols-1 lg:grid-cols-3 border-y divide-y lg:divide-y-0 lg:divide-x"
           style={{
             backgroundColor: "var(--bg-surface)",
             borderColor: "var(--border-strong)",
           }}
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-5">
-            <div className="flex items-center gap-3 min-w-0 flex-1 overflow-x-auto">
-              <Terminal className="h-5 w-5 shrink-0 text-[var(--accent-emerald)]" />
-              <code className="whitespace-nowrap font-mono text-sm sm:text-base text-[var(--text-primary)]">
-                {SUITE_INSTALL_CMD}
-              </code>
+          {/* Column 1: Online Web App (All-Platform) */}
+          <div
+            className="min-w-0 flex flex-col justify-between p-5 sm:p-7"
+            style={{ borderColor: "var(--border-subtle)" }}
+          >
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span
+                  className="border px-2.5 py-0.5 text-xs font-semibold rounded-[2px]"
+                  style={{
+                    backgroundColor: "var(--bg-elevated)",
+                    borderColor: "var(--border-strong)",
+                    color: "var(--text-primary)",
+                  }}
+                >
+                  {d.online.badge}
+                </span>
+                <span className="font-mono text-xs text-[var(--text-muted)]">
+                  {d.online.platforms}
+                </span>
+              </div>
+
+              <h3 className="mt-4 text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+                {d.online.title}
+              </h3>
+
+              <ul className="mt-4 space-y-2.5 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                {d.online.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 shrink-0 mt-1 text-[var(--accent-emerald)]" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <button
-              type="button"
-              onClick={handleCopySuite}
-              className="keycap-btn self-end sm:self-auto shrink-0 inline-flex items-center gap-2 rounded-[2px] border px-4 py-2 text-sm font-semibold"
-              style={{
-                backgroundColor: "var(--bg-elevated)",
-                borderColor: "var(--border-strong)",
-                color: "var(--text-primary)",
-              }}
-            >
-              {copiedSuite ? (
-                <Check className="h-4 w-4 text-[var(--accent-emerald)]" />
-              ) : (
-                <Copy className="h-4 w-4" />
-              )}
-              <span>{copiedSuite ? d.copiedCmd : d.copyCmd}</span>
-            </button>
+            <div className="mt-6 pt-5 border-t" style={{ borderColor: "var(--border-subtle)" }}>
+              <a
+                href="https://app.keytrace.me/"
+                target="_blank"
+                rel="noreferrer"
+                className="cta-primary w-full inline-flex items-center justify-center gap-2 rounded-[2px] px-4 py-3 text-sm sm:text-base font-semibold"
+              >
+                <span>{d.online.cta}</span>
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </div>
           </div>
-        </div>
 
-        {/* Clean download links row */}
-        <div className="mt-6 flex flex-wrap items-center gap-4">
-          <a
-            href={release.zipDownloadUrl ?? release.releaseUrl}
-            target={release.zipDownloadUrl ? undefined : "_blank"}
-            rel={release.zipDownloadUrl ? undefined : "noreferrer"}
-            className="cta-primary inline-flex items-center gap-2 rounded-[2px] px-6 py-3 text-base font-semibold"
-          >
-            <Download className="h-4 w-4" />
-            <span>
-              {release.zipDownloadUrl && release.tagName !== "latest"
-                ? `${d.downloadZip} (${release.tagName})`
-                : d.downloadZip}
-            </span>
-          </a>
-
-          <a
-            href="https://app.keytrace.me/"
-            target="_blank"
-            rel="noreferrer"
-            className="keycap-btn inline-flex items-center gap-1.5 rounded-[2px] border px-5 py-3 text-base font-medium text-[var(--text-primary)]"
+          {/* Column 2: Windows All-in-One Suite (Recommended closed loop) */}
+          <div
+            className="min-w-0 flex flex-col justify-between p-5 sm:p-7"
             style={{
-              backgroundColor: "var(--bg-surface)",
-              borderColor: "var(--border-strong)",
+              borderColor: "var(--border-subtle)",
+              boxShadow: "inset 0 2px 0 var(--accent-emerald)",
             }}
           >
-            <span>{copy.nav.langSwitch === "EN" ? "免下载在线练习" : "Practice Online"}</span>
-            <ExternalLink className="h-4 w-4 text-[var(--accent-emerald)]" />
-          </a>
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span
+                  className="border px-2.5 py-0.5 text-xs font-semibold rounded-[2px]"
+                  style={{
+                    backgroundColor: "var(--accent-emerald-soft)",
+                    borderColor: "var(--accent-emerald-border)",
+                    color: "var(--accent-emerald)",
+                  }}
+                >
+                  {d.windows.badge}
+                </span>
+                <span className="font-mono text-xs text-[var(--text-muted)]">
+                  {d.windows.platforms}
+                </span>
+              </div>
 
-          <a
-            href={release.releaseUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="keycap-btn inline-flex items-center gap-1.5 rounded-[2px] border px-5 py-3 text-base font-medium text-[var(--text-primary)]"
-            style={{
-              backgroundColor: "var(--bg-surface)",
-              borderColor: "var(--border-strong)",
-            }}
-          >
-            <span>{d.openReleases}</span>
-            <ExternalLink className="h-4 w-4" />
-          </a>
+              <h3 className="mt-4 text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+                {d.windows.title}
+              </h3>
 
-          <a
-            href="https://github.com/428581985-cyber/keytrace-web"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 px-2 py-2 text-base font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+              <ul className="mt-4 space-y-2.5 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                {d.windows.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 shrink-0 mt-1 text-[var(--accent-emerald)]" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-6 pt-5 border-t space-y-3" style={{ borderColor: "var(--border-subtle)" }}>
+              <div className="text-xs font-medium text-[var(--text-muted)]">
+                {d.windows.cmdLabel}
+              </div>
+              <div
+                className="flex items-center justify-between gap-2 border px-3 py-2 min-w-0"
+                style={{
+                  backgroundColor: "var(--bg-base)",
+                  borderColor: "var(--border-strong)",
+                }}
+              >
+                <div className="flex items-center gap-2 min-w-0 flex-1 overflow-x-auto showcase-scroll py-0.5">
+                  <Terminal className="h-3.5 w-3.5 shrink-0 text-[var(--accent-emerald)]" />
+                  <code className="whitespace-nowrap font-mono text-xs text-[var(--text-primary)]">
+                    {SUITE_INSTALL_CMD}
+                  </code>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopy("suite", SUITE_INSTALL_CMD)}
+                  className="keycap-btn shrink-0 inline-flex items-center gap-1 rounded-[2px] border px-2 py-1 text-xs font-medium"
+                  style={{
+                    backgroundColor: "var(--bg-elevated)",
+                    borderColor: "var(--border-strong)",
+                    color: "var(--text-primary)",
+                  }}
+                >
+                  {copiedKey === "suite" ? (
+                    <Check className="h-3 w-3 text-[var(--accent-emerald)]" />
+                  ) : (
+                    <Copy className="h-3 w-3" />
+                  )}
+                  <span>{copiedKey === "suite" ? d.copiedCmd : d.copyCmd}</span>
+                </button>
+              </div>
+
+              <div className="flex items-stretch gap-2 min-w-0">
+                <a
+                  href={release.zipDownloadUrl ?? release.releaseUrl}
+                  target={release.zipDownloadUrl ? undefined : "_blank"}
+                  rel={release.zipDownloadUrl ? undefined : "noreferrer"}
+                  className="keycap-btn min-w-0 flex-1 inline-flex items-center justify-center gap-1.5 rounded-[2px] border px-3 py-2.5 text-xs sm:text-sm font-semibold text-[var(--text-primary)] whitespace-nowrap"
+                  style={{
+                    backgroundColor: "var(--bg-elevated)",
+                    borderColor: "var(--border-strong)",
+                  }}
+                >
+                  <Download className="h-4 w-4 shrink-0 text-[var(--accent-emerald)]" />
+                  <span className="truncate">
+                    {release.zipDownloadUrl && release.tagName !== "latest"
+                      ? `${d.downloadZip} (${release.tagName})`
+                      : d.downloadZip}
+                  </span>
+                </a>
+                <a
+                  href={release.releaseUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="keycap-btn shrink-0 inline-flex items-center justify-center gap-1 rounded-[2px] border px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  style={{
+                    backgroundColor: "var(--bg-base)",
+                    borderColor: "var(--border-subtle)",
+                  }}
+                  title={d.openReleases}
+                  aria-label={d.openReleases}
+                >
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Column 3: Self-Hosted Docker (Offline on Any OS) */}
+          <div
+            className="min-w-0 flex flex-col justify-between p-5 sm:p-7"
+            style={{ borderColor: "var(--border-subtle)" }}
           >
-            <span>{d.sourceCode}</span>
-            <ExternalLink className="h-4 w-4" />
-          </a>
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span
+                  className="border px-2.5 py-0.5 text-xs font-semibold rounded-[2px]"
+                  style={{
+                    backgroundColor: "var(--bg-elevated)",
+                    borderColor: "var(--border-strong)",
+                    color: "var(--text-primary)",
+                  }}
+                >
+                  {d.docker.badge}
+                </span>
+                <span className="font-mono text-xs text-[var(--text-muted)]">
+                  {d.docker.platforms}
+                </span>
+              </div>
+
+              <h3 className="mt-4 text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+                {d.docker.title}
+              </h3>
+
+              <ul className="mt-4 space-y-2.5 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                {d.docker.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 shrink-0 mt-1 text-[var(--accent-emerald)]" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-6 pt-5 border-t space-y-3" style={{ borderColor: "var(--border-subtle)" }}>
+              <div className="text-xs font-medium text-[var(--text-muted)]">
+                {d.docker.cmdLabel}
+              </div>
+              <div
+                className="flex items-center justify-between gap-2 border px-3 py-2 min-w-0"
+                style={{
+                  backgroundColor: "var(--bg-base)",
+                  borderColor: "var(--border-strong)",
+                }}
+              >
+                <div className="flex items-center gap-2 min-w-0 flex-1 overflow-x-auto showcase-scroll py-0.5">
+                  <Terminal className="h-3.5 w-3.5 shrink-0 text-[var(--accent-emerald)]" />
+                  <code className="whitespace-nowrap font-mono text-xs text-[var(--text-primary)]">
+                    {DOCKER_CMD}
+                  </code>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopy("docker", DOCKER_CMD)}
+                  className="keycap-btn shrink-0 inline-flex items-center gap-1 rounded-[2px] border px-2 py-1 text-xs font-medium"
+                  style={{
+                    backgroundColor: "var(--bg-elevated)",
+                    borderColor: "var(--border-strong)",
+                    color: "var(--text-primary)",
+                  }}
+                >
+                  {copiedKey === "docker" ? (
+                    <Check className="h-3 w-3 text-[var(--accent-emerald)]" />
+                  ) : (
+                    <Copy className="h-3 w-3" />
+                  )}
+                  <span>{copiedKey === "docker" ? d.copiedCmd : d.copyCmd}</span>
+                </button>
+              </div>
+
+              <a
+                href="https://github.com/428581985-cyber/keytrace-web#option-b-standalone-web-trainer-zero-desktop-collector--any-os"
+                target="_blank"
+                rel="noreferrer"
+                className="keycap-btn w-full inline-flex items-center justify-center gap-2 rounded-[2px] border px-4 py-2.5 text-sm sm:text-base font-medium text-[var(--text-primary)]"
+                style={{
+                  backgroundColor: "var(--bg-elevated)",
+                  borderColor: "var(--border-strong)",
+                }}
+              >
+                <span>{d.docker.guideCta}</span>
+                <ExternalLink className="h-4 w-4 text-[var(--accent-emerald)]" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

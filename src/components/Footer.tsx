@@ -53,6 +53,15 @@ export function Footer({ onOpenFeedback }: FooterProps) {
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <a
+              href="https://github.com/428581985-cyber/keytrace-web/blob/main/docs/ALGORITHMS.md"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:text-[var(--text-primary)]"
+            >
+              <span>{copy.footer.whitepaper}</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
               href="https://github.com/428581985-cyber/keytrace-web/releases"
               target="_blank"
               rel="noreferrer"

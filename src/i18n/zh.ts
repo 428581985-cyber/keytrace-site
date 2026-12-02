@@ -5,6 +5,7 @@ export interface SiteCopy {
     privacy: string;
     showcase: string;
     download: string;
+    faq: string;
     feedback: string;
     star: string;
     starTitle: string;
@@ -17,6 +18,7 @@ export interface SiteCopy {
     titleLine1: string;
     titleLine2: string;
     subtitle: string;
+    practiceOnlineCta: string;
     primaryCta: string;
     secondaryCta: string;
     pillars: Array<{
@@ -35,7 +37,6 @@ export interface SiteCopy {
   attribution: {
     title: string;
     subtitle: string;
-    hoverHint: string;
     rows: Array<{
       title: string;
       verdict: string;
@@ -46,7 +47,8 @@ export interface SiteCopy {
   practice: {
     title: string;
     subtitle: string;
-    hoverHint: string;
+    whitepaperLead: string;
+    whitepaperCta: string;
     items: Array<{
       title: string;
       tag: string;
@@ -60,6 +62,7 @@ export interface SiteCopy {
       desc: string;
     }>;
     avNote: string;
+    avFaqLink: string;
   };
   showcase: {
     title: string;
@@ -78,11 +81,41 @@ export interface SiteCopy {
   };
   download: {
     title: string;
+    subtitle: string;
     copyCmd: string;
     copiedCmd: string;
     downloadZip: string;
     openReleases: string;
     sourceCode: string;
+    online: {
+      title: string;
+      badge: string;
+      platforms: string;
+      points: string[];
+      cta: string;
+    };
+    windows: {
+      title: string;
+      badge: string;
+      platforms: string;
+      points: string[];
+      cmdLabel: string;
+    };
+    docker: {
+      title: string;
+      badge: string;
+      platforms: string;
+      points: string[];
+      cmdLabel: string;
+      guideCta: string;
+    };
+  };
+  faq: {
+    title: string;
+    items: Array<{
+      question: string;
+      answer: string;
+    }>;
   };
   feedbackModal: {
     title: string;
@@ -108,6 +141,7 @@ export interface SiteCopy {
   footer: {
     tagline: string;
     copyright: string;
+    whitepaper: string;
     feedback: string;
     releases: string;
     star: string;
@@ -120,7 +154,8 @@ export const zhCopy: SiteCopy = {
     practice: "网页练习",
     privacy: "隐私承诺",
     showcase: "实机界面",
-    download: "快速开始",
+    download: "使用方式",
+    faq: "常见问题",
     feedback: "意见反馈",
     star: "Star",
     starTitle: "在 GitHub 上给 KeyTrace 点个 Star",
@@ -129,16 +164,18 @@ export const zhCopy: SiteCopy = {
     langSwitch: "EN",
   },
   hero: {
-    badge: "全拼 · 双拼 · 英文 · 代码  |  Windows 本地运行",
+    badge: "macOS · Linux · Windows 网页即用  |  Windows 额外解锁日常监控",
     titleLine1: "找出日常打字里",
     titleLine2: "练习软件看不见的真短板",
-    subtitle: "记录日常打字，避开改字与思考停顿，只把你真正容易按错的键同步进针对性练习。",
-    primaryCta: "快速开始",
+    subtitle:
+      "浏览器打开即可自适应练习全拼、双拼声韵解耦与 13 门代码符号；搭配 Windows 本地采集器，更能把日常打字里的真短板自动送进练习。",
+    practiceOnlineCta: "在线直接练习",
+    primaryCta: "下载与部署",
     secondaryCta: "看看练习优势",
     pillars: [
-      { title: "100% 本地离线", desc: "数据只存本机，永不上传" },
-      { title: "退格精准分流", desc: "区分手滑误触与临时改字" },
-      { title: "全场景适用", desc: "全拼 · 双拼 · 英文 · 代码" },
+      { title: "全平台即开即练", desc: "macOS / Linux / Windows 浏览器与 Docker 通用" },
+      { title: "日常闭环归因", desc: "Windows 本地采集，避开改字与停顿，只抓真手滑" },
+      { title: "全场景覆盖", desc: "全拼 · 双拼 · 英文 · 13 门代码符号" },
     ],
   },
   hud: {
@@ -152,7 +189,6 @@ export const zhCopy: SiteCopy = {
   attribution: {
     title: "不是每一次退格，都是你按错了键",
     subtitle: "只看练习软件里的准确率往往会失真。KeyTrace 会仔细分辨 4 种常见的退格情况，只留真正的短板。",
-    hoverHint: "悬停或点击每一行查看说明",
     rows: [
       {
         title: "手滑按错",
@@ -183,7 +219,8 @@ export const zhCopy: SiteCopy = {
   practice: {
     title: "比普通打字练习网站，更懂你哪里卡壳",
     subtitle: "告别固定词表和盲目刷题，让每一次练习都直接落在真实弱点上。",
-    hoverHint: "悬停或点击每一项查看详情",
+    whitepaperLead: "底层基于 P-burst 分段、KSPC、7 天衰减 EMA 与经验贝叶斯模型",
+    whitepaperCta: "查看科学原理与算法白皮书",
     items: [
       {
         title: "日常真弱键，直接进题库",
@@ -237,7 +274,9 @@ export const zhCopy: SiteCopy = {
         desc: "默认不开机自启，按快捷键即可立即暂停；全部源码开源，随时可自查。",
       },
     ],
-    avNote: "关于杀软误报：因涉及全局按键统计，部分杀毒软件可能出现误报拦截；项目源码完全公开透明，无任何联网上传逻辑，可随时审查或自行编译。",
+    avNote:
+      "关于杀软误报：因涉及全局按键统计，部分杀毒软件可能出现误报拦截；项目源码完全公开透明，无任何联网上传逻辑，可随时审查或自行编译。",
+    avFaqLink: "查看下方 FAQ 中的 SHA256 校验与自编译说明",
   },
   showcase: {
     title: "实机界面一览",
@@ -275,12 +314,82 @@ export const zhCopy: SiteCopy = {
     ],
   },
   download: {
-    title: "快速开始",
+    title: "选择适合你的使用方式",
+    subtitle: "全平台网页即开即练，Windows 可选升级日常监控闭环，亦支持 Docker 全平台离线自部署。",
     copyCmd: "复制命令",
     copiedCmd: "已复制",
     downloadZip: "下载 Windows 便携版",
-    openReleases: "前往 GitHub Releases",
+    openReleases: "GitHub Releases",
     sourceCode: "GitHub 源码",
+    online: {
+      title: "在线免安装版",
+      badge: "全平台通用",
+      platforms: "macOS · Linux · Windows",
+      points: [
+        "打开浏览器即可开始练，零安装零配置",
+        "完整支持全拼、双拼声韵解耦、英文与 13 门代码",
+        "数据存在本机浏览器，免注册无广告",
+      ],
+      cta: "打开 app.keytrace.me",
+    },
+    windows: {
+      title: "Windows 全家桶",
+      badge: "推荐 · 日常闭环",
+      platforms: "Windows 10 / 11 x64",
+      points: [
+        "集成网页训练器与本地桌面采集器，一键到位",
+        "白天聊天写代码的真手滑自动注入今晚题库",
+        "100% 本地 JSONL 离线存储，绝不上传云端",
+      ],
+      cmdLabel: "PowerShell 一键安装：",
+    },
+    docker: {
+      title: "自部署 Docker",
+      badge: "全平台离线",
+      platforms: "macOS · Linux · Windows",
+      points: [
+        "一条命令启动本地或内网训练服务，彻底断网可用",
+        "SQLite 持久化保存全部练习记录与掌握度热力图",
+        "默认关闭桌面采集依赖，纯练习零后台常驻",
+      ],
+      cmdLabel: "克隆 keytrace-web 后运行：",
+      guideCta: "查看部署说明 & 源码",
+    },
+  },
+  faq: {
+    title: "常见疑问",
+    items: [
+      {
+        question: "Windows SmartScreen 或杀毒软件提示拦截怎么看？能验证安全性吗？",
+        answer:
+          "因为桌面采集器需要监听本机底层键盘输入来统计热力图与退格纠错，未购买昂贵代码签名证书的独立 EXE 容易触发 SmartScreen 或杀软启发式告警。每次 GitHub Release 都随包附带 SHA256SUMS.txt，可用 PowerShell 运行 Get-FileHash .\\文件名.zip -Algorithm SHA256 核对校验值；两套仓库源码也全部开源且无任何外部数据上报，随时可自行 dotnet build / npm run build 编译。",
+      },
+      {
+        question: "Windows 桌面采集器常驻后台占用多少内存与 CPU？",
+        answer:
+          "采集器基于原生 .NET 8 事件驱动的 Win32 Raw Input，不轮询。本机实测常驻运行内存占用约 40–50 MB，平时不敲键时空闲 CPU 占用接近 0%，正常打字平均低于 1%。如果你只使用网页版 app.keytrace.me 或 Docker 自部署版，则完全零桌面后台进程。",
+      },
+      {
+        question: "不想用了卸载干净吗？会不会残留开机自启或注册表垃圾？",
+        answer:
+          "绿色便携免安装架构，默认不开启开机自启，不写入无关系统目录。所有配置与日志均保存在用户目录下的 %USERPROFILE%\\.keytrace\\ 文件夹内；停止运行后直接删除程序文件夹和 .keytrace 目录即可彻底清空（若你曾手动运行过自启脚本，执行卸载批处理即可一并移除计划任务）。",
+      },
+      {
+        question: "macOS 或 Linux 用户能不能用？功能有什么区别？",
+        answer:
+          "完全可以用。打开 app.keytrace.me 或使用 Docker Compose 自部署即可在 macOS、Linux、Windows 上完整体验自适应训练引擎、全拼/双拼声韵解耦、13 门编程语言符号与渐进解锁统计；两者的区别仅在于自动读取系统日常打字并回流的桌面采集器目前为 Windows 专属。",
+      },
+      {
+        question: "我只用全拼打字，或者只想练写代码，不学双拼适合吗？",
+        answer:
+          "非常适合。双拼声韵解耦只是中文模式中的一个专项能力；产品同时内置了中文全拼（支持模糊音对比训练）、纯英文高频词以及 Python / TypeScript / Go / Rust 等 13 门编程语言的符号与语法片段模式，日常写代码或只用全拼都能直接靶向练弱键。",
+      },
+      {
+        question: "这个项目和原版 keybr.com 是什么关系？采用什么开源协议？",
+        answer:
+          "KeyTrace Web 基于优秀的开源项目 aradzie/keybr.com 进行深度扩展与重构，遵循 GNU AGPL-3.0 开源协议发布；桌面端采集器 keytrace 为独立编写的配套程序，采用 MIT 协议开源。两者的全部源码和科学算法白皮书都在 GitHub 上完全公开。",
+      },
+    ],
   },
   feedbackModal: {
     title: "意见反馈",
@@ -304,8 +413,9 @@ export const zhCopy: SiteCopy = {
     },
   },
   footer: {
-    tagline: "Windows 本地优先打字归因与自适应练习工具。",
+    tagline: "全平台自适应打字训练与 Windows 本地弱键归因工具。",
     copyright: "KeyTrace · 100% 本地优先 · 开源项目（MIT & AGPL-3.0）",
+    whitepaper: "算法白皮书",
     feedback: "意见反馈",
     releases: "下载与版本",
     star: "点个 Star",

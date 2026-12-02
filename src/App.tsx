@@ -7,6 +7,7 @@ import { useTheme } from "./hooks/useTheme";
 import { I18nProvider } from "./i18n";
 import { AttributionSection } from "./sections/AttributionSection";
 import { DownloadSection } from "./sections/DownloadSection";
+import { FaqSection } from "./sections/FaqSection";
 import { HeroSection } from "./sections/HeroSection";
 import { PracticeAdvantageSection } from "./sections/PracticeAdvantageSection";
 import { PrivacySection } from "./sections/PrivacySection";
@@ -30,6 +31,7 @@ function PageShell() {
         <PrivacySection />
         <ShowcaseSection theme={theme} />
         <DownloadSection />
+        <FaqSection />
       </main>
       <Footer onOpenFeedback={() => setFeedbackOpen(true)} />
       <LiveKeyHud />

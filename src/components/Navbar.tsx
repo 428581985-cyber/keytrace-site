@@ -24,6 +24,7 @@ export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
     { href: "#privacy", label: copy.nav.privacy },
     { href: "#showcase", label: copy.nav.showcase },
     { href: "#download", label: copy.nav.download },
+    { href: "#faq", label: copy.nav.faq },
   ];
 
   return (
@@ -34,14 +35,14 @@ export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
         borderColor: "var(--border-subtle)",
       }}
     >
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#top" className="flex items-center gap-2.5 shrink-0 group">
+      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6">
+        <a href="#top" className="flex items-center gap-2 sm:gap-2.5 shrink-0 group">
           <img
             src="/keytrace.svg"
             alt="KeyTrace"
-            className="h-7 w-7 rounded-[2px] transition-transform duration-150 group-hover:scale-105"
+            className="h-6 w-6 sm:h-7 sm:w-7 rounded-[2px] transition-transform duration-150 group-hover:scale-105"
           />
-          <span className="font-semibold tracking-tight text-base text-[var(--text-primary)]">
+          <span className="font-semibold tracking-tight text-sm sm:text-base text-[var(--text-primary)]">
             KeyTrace
           </span>
         </a>
@@ -58,18 +59,18 @@ export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={toggleLocale}
-            className="keycap-btn inline-flex h-8 sm:h-9 items-center gap-1 rounded-[2px] border px-2 sm:px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="keycap-btn inline-flex h-8 sm:h-9 items-center gap-1 rounded-[2px] border px-2 sm:px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap"
             style={{
               backgroundColor: "var(--bg-surface)",
               borderColor: "var(--border-subtle)",
             }}
             aria-label="Toggle language"
           >
-            <Languages className="h-3.5 w-3.5" />
+            <Languages className="hidden sm:inline h-3.5 w-3.5" />
             <span className="font-mono">{copy.nav.langSwitch}</span>
           </button>
 
@@ -91,7 +92,7 @@ export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
             href="https://github.com/428581985-cyber/keytrace-web"
             target="_blank"
             rel="noreferrer"
-            className="keycap-btn group inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-[2px] border px-2 sm:px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap"
+            className="keycap-btn group inline-flex h-8 w-8 sm:w-auto sm:h-9 items-center justify-center gap-1.5 rounded-[2px] border sm:px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap"
             style={{
               backgroundColor: "var(--bg-surface)",
               borderColor: "var(--border-subtle)",
@@ -100,16 +101,16 @@ export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
             aria-label={copy.nav.starTitle}
           >
             <Github className="h-3.5 w-3.5 shrink-0" />
-            <Star className="h-3.5 w-3.5 shrink-0 text-amber-400/80 transition-colors group-hover:text-amber-400 group-hover:fill-amber-400" />
+            <Star className="hidden sm:inline h-3.5 w-3.5 shrink-0 text-amber-400/80 transition-colors group-hover:text-amber-400 group-hover:fill-amber-400" />
             <span className="hidden sm:inline">{copy.nav.star}</span>
             {showStarCount && (
               <>
                 <span
-                  className="h-3.5 w-px"
+                  className="hidden sm:inline h-3.5 w-px"
                   style={{ backgroundColor: "var(--border-strong)" }}
                   aria-hidden="true"
                 />
-                <span className="font-mono text-[11px] tabular-nums text-[var(--text-primary)]">
+                <span className="hidden sm:inline font-mono text-[11px] tabular-nums text-[var(--text-primary)]">
                   {formatStarCount(stars)}
                 </span>
               </>
@@ -119,14 +120,14 @@ export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenFeedback}
-            className="keycap-btn inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-[2px] border px-2.5 sm:px-3.5 text-xs sm:text-sm font-medium whitespace-nowrap"
+            className="keycap-btn inline-flex h-8 sm:h-9 items-center gap-1 sm:gap-1.5 rounded-[2px] border px-2 sm:px-3.5 text-xs sm:text-sm font-medium whitespace-nowrap"
             style={{
               backgroundColor: "var(--accent-emerald-soft)",
               borderColor: "var(--accent-emerald-border)",
               color: "var(--accent-emerald)",
             }}
           >
-            <MessageSquarePlus className="h-3.5 w-3.5" />
+            <MessageSquarePlus className="h-3.5 w-3.5 shrink-0" />
             <span>{copy.nav.feedback}</span>
           </button>
         </div>
