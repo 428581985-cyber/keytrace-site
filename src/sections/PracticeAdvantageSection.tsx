@@ -1,5 +1,5 @@
 import { BookOpen, ChevronDown, ExternalLink } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { useI18n } from "../i18n";
 
 const WHITEPAPER_URL =
@@ -8,7 +8,33 @@ const WHITEPAPER_URL =
 export function PracticeAdvantageSection() {
   const { copy } = useI18n();
   const p = copy.practice;
-  const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const lastPointerTypeRef = useRef<string>("mouse");
+
+  const handlePointerEnter = (idx: number, e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse") {
+      setActiveIdx(null);
+      setHoveredIdx(idx);
+    }
+  };
+
+  const handlePointerLeave = (idx: number, e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse") {
+      setHoveredIdx((prev) => (prev === idx ? null : prev));
+    }
+  };
+
+  const handlePointerDown = (e: PointerEvent<HTMLButtonElement>) => {
+    lastPointerTypeRef.current = e.pointerType;
+  };
+
+  const handleClick = (idx: number, e: MouseEvent<HTMLButtonElement>) => {
+    if (e.detail > 0 && lastPointerTypeRef.current === "mouse") {
+      return;
+    }
+    setActiveIdx((prev) => (prev === idx ? null : idx));
+  };
 
   return (
     <section
@@ -27,7 +53,7 @@ export function PracticeAdvantageSection() {
         </div>
 
         <div className="mt-7 sm:mt-10">
-          {/* Sharp 2-column architectural grid: pure click/tap accordion */}
+          {/* Sharp 2-column architectural grid: desktop mouse hover auto-expand/collapse; mobile/touch keeps last tapped open */}
           <div
             className="grid grid-cols-1 md:grid-cols-2 border-y divide-y"
             style={{
@@ -36,17 +62,20 @@ export function PracticeAdvantageSection() {
             }}
           >
             {p.items.map((item, idx) => {
-              const expanded = expandedIdx === idx;
+              const expanded = hoveredIdx === idx || activeIdx === idx;
               return (
                 <div
                   key={item.title}
+                  onPointerEnter={(e) => handlePointerEnter(idx, e)}
+                  onPointerLeave={(e) => handlePointerLeave(idx, e)}
                   className={idx % 2 === 1 ? "md:border-l" : ""}
                   style={{ borderColor: "var(--border-subtle)" }}
                 >
                   <button
                     type="button"
                     aria-expanded={expanded}
-                    onClick={() => setExpandedIdx((prev) => (prev === idx ? null : idx))}
+                    onPointerDown={handlePointerDown}
+                    onClick={(e) => handleClick(idx, e)}
                     className="w-full p-4 sm:p-8 text-left transition-colors hover:bg-[var(--bg-elevated)]"
                   >
                     <div className="flex items-start justify-between gap-4">

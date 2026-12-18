@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { useI18n } from "../i18n";
 
 const TONE_MAP = {
@@ -28,7 +28,33 @@ const TONE_MAP = {
 export function AttributionSection() {
   const { copy } = useI18n();
   const a = copy.attribution;
-  const [expandedIdx, setExpandedIdx] = useState<number | null>(0);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const lastPointerTypeRef = useRef<string>("mouse");
+
+  const handlePointerEnter = (idx: number, e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse") {
+      setActiveIdx(null);
+      setHoveredIdx(idx);
+    }
+  };
+
+  const handlePointerLeave = (idx: number, e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse") {
+      setHoveredIdx((prev) => (prev === idx ? null : prev));
+    }
+  };
+
+  const handlePointerDown = (e: PointerEvent<HTMLButtonElement>) => {
+    lastPointerTypeRef.current = e.pointerType;
+  };
+
+  const handleClick = (idx: number, e: MouseEvent<HTMLButtonElement>) => {
+    if (e.detail > 0 && lastPointerTypeRef.current === "mouse") {
+      return;
+    }
+    setActiveIdx((prev) => (prev === idx ? null : idx));
+  };
 
   return (
     <section
@@ -46,24 +72,27 @@ export function AttributionSection() {
           </p>
         </div>
 
-        {/* 4 Click/Tap-Expandable Architectural Rows (zero hover dependency) */}
+        {/* 4 Architectural Rows: desktop mouse hover auto-expand/collapse; mobile/touch keeps last tapped open */}
         <div className="mt-7 sm:mt-10">
           <div
             className="border-y divide-y"
             style={{ borderColor: "var(--border-strong)" }}
           >
             {a.rows.map((row, idx) => {
-              const expanded = expandedIdx === idx;
+              const expanded = hoveredIdx === idx || activeIdx === idx;
               const tone = TONE_MAP[row.tone];
               return (
                 <div
                   key={row.title}
+                  onPointerEnter={(e) => handlePointerEnter(idx, e)}
+                  onPointerLeave={(e) => handlePointerLeave(idx, e)}
                   style={{ borderColor: "var(--border-subtle)" }}
                 >
                   <button
                     type="button"
                     aria-expanded={expanded}
-                    onClick={() => setExpandedIdx((prev) => (prev === idx ? null : idx))}
+                    onPointerDown={handlePointerDown}
+                    onClick={(e) => handleClick(idx, e)}
                     className="w-full flex items-center justify-between gap-3 py-4 sm:py-6 px-2 sm:px-4 text-left transition-colors hover:bg-[var(--bg-surface)]"
                   >
                     <div className="flex flex-wrap items-center gap-2.5 sm:gap-5 min-w-0">
