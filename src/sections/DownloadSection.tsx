@@ -173,9 +173,9 @@ export function DownloadSection() {
 
               <div className="flex items-stretch gap-2 min-w-0">
                 <a
-                  href={release.zipDownloadUrl ?? release.releaseUrl}
-                  target={release.zipDownloadUrl ? undefined : "_blank"}
-                  rel={release.zipDownloadUrl ? undefined : "noreferrer"}
+                  href={release.exeDownloadUrl ?? release.zipDownloadUrl ?? release.releaseUrl}
+                  target={release.exeDownloadUrl || release.zipDownloadUrl ? undefined : "_blank"}
+                  rel={release.exeDownloadUrl || release.zipDownloadUrl ? undefined : "noreferrer"}
                   className="keycap-btn min-w-0 flex-1 inline-flex items-center justify-center gap-1.5 rounded-[2px] border px-3 py-2.5 text-xs sm:text-sm font-semibold text-[var(--text-primary)] whitespace-nowrap"
                   style={{
                     backgroundColor: "var(--bg-elevated)",
@@ -184,11 +184,28 @@ export function DownloadSection() {
                 >
                   <Download className="h-4 w-4 shrink-0 text-[var(--accent-emerald)]" />
                   <span className="truncate">
-                    {release.zipDownloadUrl && release.tagName !== "latest"
-                      ? `${d.downloadZip} (${release.tagName})`
-                      : d.downloadZip}
+                    {release.exeDownloadUrl && release.tagName !== "latest"
+                      ? `${d.downloadExe} (${release.tagName})`
+                      : release.exeDownloadUrl
+                        ? d.downloadExe
+                        : release.zipDownloadUrl && release.tagName !== "latest"
+                          ? `${d.downloadZip} (${release.tagName})`
+                          : d.downloadExe}
                   </span>
                 </a>
+                {release.exeDownloadUrl && release.zipDownloadUrl ? (
+                  <a
+                    href={release.zipDownloadUrl}
+                    className="keycap-btn shrink-0 inline-flex items-center justify-center gap-1 rounded-[2px] border px-2.5 py-2.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap"
+                    style={{
+                      backgroundColor: "var(--bg-base)",
+                      borderColor: "var(--border-subtle)",
+                    }}
+                    title={d.downloadZip}
+                  >
+                    <span>.zip</span>
+                  </a>
+                ) : null}
                 <a
                   href={release.releaseUrl}
                   target="_blank"

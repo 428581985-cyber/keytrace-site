@@ -4,6 +4,9 @@ export interface ReleaseInfo {
   tagName: string;
   publishedAt: string | null;
   releaseUrl: string;
+  exeAssetName: string | null;
+  exeDownloadUrl: string | null;
+  exeSizeMb: string | null;
   zipAssetName: string | null;
   zipDownloadUrl: string | null;
   zipSizeMb: string | null;
@@ -14,6 +17,9 @@ const FALLBACK_RELEASE: ReleaseInfo = {
   tagName: "latest",
   publishedAt: null,
   releaseUrl: "https://github.com/428581985-cyber/keytrace-web/releases",
+  exeAssetName: null,
+  exeDownloadUrl: null,
+  exeSizeMb: null,
   zipAssetName: null,
   zipDownloadUrl: null,
   zipSizeMb: null,
@@ -54,6 +60,15 @@ export function useLatestRelease() {
         }
         const data = (await res.json()) as GitHubReleaseResponse;
         const assets = Array.isArray(data.assets) ? data.assets : [];
+        const exeAsset =
+          assets.find(
+            (a) =>
+              typeof a.name === "string" &&
+              /^KeyTrace-Suite-Setup-.*-win-x64\.exe$/i.test(a.name),
+          ) ??
+          assets.find(
+            (a) => typeof a.name === "string" && a.name.toLowerCase().endsWith(".exe"),
+          );
         const zipAsset =
           assets.find(
             (a) =>
@@ -75,6 +90,12 @@ export function useLatestRelease() {
           publishedAt: data.published_at ? data.published_at.slice(0, 10) : null,
           releaseUrl:
             data.html_url ?? "https://github.com/428581985-cyber/keytrace-web/releases",
+          exeAssetName: exeAsset?.name ?? null,
+          exeDownloadUrl: exeAsset?.browser_download_url ?? null,
+          exeSizeMb:
+            typeof exeAsset?.size === "number"
+              ? (exeAsset.size / (1024 * 1024)).toFixed(1)
+              : null,
           zipAssetName: zipAsset?.name ?? null,
           zipDownloadUrl: zipAsset?.browser_download_url ?? null,
           zipSizeMb:

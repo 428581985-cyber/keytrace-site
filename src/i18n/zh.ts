@@ -84,6 +84,7 @@ export interface SiteCopy {
     subtitle: string;
     copyCmd: string;
     copiedCmd: string;
+    downloadExe: string;
     downloadZip: string;
     openReleases: string;
     sourceCode: string;
@@ -320,7 +321,8 @@ export const zhCopy: SiteCopy = {
     subtitle: "全平台网页即开即练，Windows 可选升级日常监控闭环，亦支持 Docker 全平台离线自部署。",
     copyCmd: "复制命令",
     copiedCmd: "已复制",
-    downloadZip: "下载 Windows 便携版",
+    downloadExe: "下载 Windows 安装包 (.exe)",
+    downloadZip: "便携版 (.zip)",
     openReleases: "GitHub Releases",
     sourceCode: "GitHub 源码",
     online: {

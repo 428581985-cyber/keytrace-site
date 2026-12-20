@@ -179,7 +179,8 @@ export const enCopy: SiteCopy = {
       "Practice instantly on any OS in the browser, add the Windows collector for the daily loop, or self-host offline via Docker.",
     copyCmd: "Copy",
     copiedCmd: "Copied",
-    downloadZip: "Download Windows ZIP",
+    downloadExe: "Download Installer (.exe)",
+    downloadZip: "Portable (.zip)",
     openReleases: "GitHub Releases",
     sourceCode: "Source Code",
     online: {
