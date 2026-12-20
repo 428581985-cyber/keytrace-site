@@ -176,7 +176,7 @@ export const enCopy: SiteCopy = {
   download: {
     title: "Choose Your Setup",
     subtitle:
-      "Practice instantly on any OS in the browser, add the Windows collector for the daily loop, or self-host offline via Docker.",
+      "Practice instantly on any OS in the browser; on Windows add the ~10–20 MB lightweight desktop monitor that auto-bridges to app.keytrace.me — or self-host offline via Docker.",
     copyCmd: "Copy",
     copiedCmd: "Copied",
     downloadExe: "Download Installer (.exe)",
@@ -191,15 +191,17 @@ export const enCopy: SiteCopy = {
         "Start practicing immediately in any modern browser",
         "Full Pinyin, decoupled Shuangpin, English & 13 coding modes",
         "Progress stays in local browser storage, zero ads or sign-ups",
+        "Works offline as an installed PWA after your first visit",
       ],
       cta: "Open app.keytrace.me",
     },
     windows: {
-      title: "Windows All-in-One Suite",
+      title: "Windows Lightweight Desktop Monitor",
       badge: "Recommended · Daily Loop",
       platforms: "Windows 10 / 11 x64",
       points: [
-        "Bundles the adaptive web trainer + native keystroke collector",
+        "Pure lightweight desktop app — installer is only ~10–20 MB",
+        "Auto-bridges with app.keytrace.me and feeds your real weak keys",
         "Daytime coding & chat slips automatically shape tonight's drills",
         "100% local JSONL storage on disk, never uploaded",
       ],
@@ -234,7 +236,7 @@ export const enCopy: SiteCopy = {
       {
         question: "Is it easy to uninstall cleanly without leaving background tasks or registry clutter?",
         answer:
-          "Yes. The portable suite writes no system-wide registry keys and never enables auto-start unless you explicitly run the optional task script. All local configuration and telemetry live in %USERPROFILE%\\.keytrace\\ — delete the app directory and that folder to remove everything cleanly.",
+          "Yes. The lightweight Windows installer and portable zip write no system-wide registry keys, and you can uninstall cleanly from Windows Settings or delete the portable folder at any time. All local configuration and telemetry live in %USERPROFILE%\\.keytrace\\ — remove that folder to erase all local data.",
       },
       {
         question: "Can I use KeyTrace on macOS or Linux?",

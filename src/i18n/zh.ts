@@ -318,7 +318,8 @@ export const zhCopy: SiteCopy = {
   },
   download: {
     title: "选择适合你的使用方式",
-    subtitle: "全平台网页即开即练，Windows 可选升级日常监控闭环，亦支持 Docker 全平台离线自部署。",
+    subtitle:
+      "全平台网页即开即练；Windows 加装约 10–20 MB 的轻量桌面监控，自动与 app.keytrace.me 打通日常闭环，亦支持 Docker 全平台离线自部署。",
     copyCmd: "复制命令",
     copiedCmd: "已复制",
     downloadExe: "下载 Windows 安装包 (.exe)",
@@ -333,15 +334,17 @@ export const zhCopy: SiteCopy = {
         "打开浏览器即可开始练，零安装零配置",
         "完整支持全拼、双拼声韵解耦、英文与 13 门代码",
         "数据存在本机浏览器，免注册无广告",
+        "首次访问后即可离线练习（PWA），断网也能继续",
       ],
       cta: "打开 app.keytrace.me",
     },
     windows: {
-      title: "Windows 全家桶",
+      title: "Windows 轻量桌面监控",
       badge: "推荐 · 日常闭环",
       platforms: "Windows 10 / 11 x64",
       points: [
-        "集成网页训练器与本地桌面采集器，一键到位",
+        "纯轻量桌面程序，安装包仅约 10–20 MB",
+        "自动桥接 app.keytrace.me，打开网页即带入你的真实弱键",
         "白天聊天写代码的真手滑自动注入今晚题库",
         "100% 本地 JSONL 离线存储，绝不上传云端",
       ],
