@@ -116,20 +116,20 @@ export const enCopy: SiteCopy = {
     title: "Our Privacy Promise",
     items: [
       {
-        title: "100% offline, never uploaded",
-        desc: "All data stays strictly on your hard drive. No accounts, no cloud sync, works completely offline.",
+        title: "Zero plaintext on disk",
+        desc: "Desktop attributes typos in memory and discards text immediately — %USERPROFILE%\\.keytrace\\ never stores your chats or documents.",
       },
       {
-        title: "Skips passwords & sensitive apps",
-        desc: "Automatically pauses inside password managers, password fields, and protected windows.",
+        title: "Zero plaintext in browser (DevTools verifiable)",
+        desc: "app.keytrace.me reads only aggregated local key stats (hits, misses, IKI) over loopback — even DevTools network logs contain zero typed text.",
       },
       {
-        title: "Optional key-position-only mode",
-        desc: "Turn off text capture anytime in settings to keep only key locations and timing intervals.",
+        title: "Skips passwords & excluded apps",
+        desc: "Automatically pauses inside password managers, password fields, and any desktop apps you one-click exclude in Settings.",
       },
       {
-        title: "Instant pause & open source",
-        desc: "Never auto-starts by default. Hit one shortcut to pause immediately, and inspect every line on GitHub.",
+        title: "Zero cloud upload & open source",
+        desc: "Pure static PWA + local processing that works offline. Inspect every line on GitHub or build it yourself anytime.",
       },
     ],
     avNote:
