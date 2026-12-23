@@ -1,3 +1,15 @@
+/** Feedback categories accepted by POST /api/feedback. */
+export type FeedbackCategory = "bug" | "feature" | "ime" | "other";
+
+/** Board / section a feedback entry points at, accepted by POST /api/feedback. */
+export type FeedbackArea =
+  | "practice"
+  | "zh-ime"
+  | "desktop-monitor"
+  | "profile"
+  | "website"
+  | "other";
+
 export interface SiteCopy {
   nav: {
     attribution: string;
@@ -121,14 +133,22 @@ export interface SiteCopy {
   feedbackModal: {
     title: string;
     subtitle: string;
+    categoryLabel: string;
+    categoryOptions: Array<{ value: FeedbackCategory; label: string }>;
+    areaLabel: string;
+    areaOptions: Array<{ value: FeedbackArea; label: string }>;
     bodyLabel: string;
     bodyPlaceholder: string;
+    bodyPrivacyNotice: string;
     contactLabel: string;
     contactPlaceholder: string;
+    contactPrivacyHint: string;
+    envNote: string;
     submit: string;
     submitting: string;
     successTitle: string;
     successDesc: string;
+    successContactSaved: string;
     viewIssue: string;
     close: string;
     fallbackGithub: string;
@@ -401,14 +421,34 @@ export const zhCopy: SiteCopy = {
   feedbackModal: {
     title: "意见反馈",
     subtitle: "无需登录账号，直接写下想法或遇到的问题。",
+    categoryLabel: "反馈类型",
+    categoryOptions: [
+      { value: "bug", label: "Bug 反馈" },
+      { value: "feature", label: "功能建议" },
+      { value: "ime", label: "输入法与双拼" },
+      { value: "other", label: "其他" },
+    ],
+    areaLabel: "涉及板块",
+    areaOptions: [
+      { value: "practice", label: "网页练习" },
+      { value: "zh-ime", label: "中文与双拼" },
+      { value: "desktop-monitor", label: "桌面监控端" },
+      { value: "profile", label: "统计图表" },
+      { value: "website", label: "官网与下载" },
+      { value: "other", label: "其他" },
+    ],
     bodyLabel: "你的建议 / 遇到的问题 *",
     bodyPlaceholder: "随便说几句就行：想要什么功能、哪里不好用、什么输入法有问题...",
-    contactLabel: "联系方式（选填）",
+    bodyPrivacyNotice: "问题内容将公开至 GitHub Issues，请勿在描述中填写个人隐私。",
+    contactLabel: "联系方式（选填 · 仅开发者私密可见）",
     contactPlaceholder: "邮箱 / 微信号 / QQ / GitHub（可留空）",
+    contactPrivacyHint: "绝不会公开在 GitHub Issue 中，仅用于开发者联系回复你。",
+    envNote: "提交时将自动附带非隐私环境信息（页面路径、系统与浏览器），不含任何打字内容。",
     submit: "提交反馈",
     submitting: "正在提交...",
     successTitle: "已收到你的反馈",
     successDesc: "感谢反馈，这条建议已经进入开发清单。",
+    successContactSaved: "你的联系方式已加密保存至开发者私有仓库，仅开发者本人可见，不会公开在任何 Issue 中。",
     viewIssue: "查看详情",
     close: "完成关闭",
     fallbackGithub: "去 GitHub 提交",

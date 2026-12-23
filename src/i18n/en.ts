@@ -258,14 +258,38 @@ export const enCopy: SiteCopy = {
   feedbackModal: {
     title: "Send Feedback",
     subtitle: "No sign-in required — drop an idea or issue directly.",
+    categoryLabel: "Category",
+    categoryOptions: [
+      { value: "bug", label: "Bug" },
+      { value: "feature", label: "Feature" },
+      { value: "ime", label: "IME & Pinyin" },
+      { value: "other", label: "Other" },
+    ],
+    areaLabel: "Area",
+    areaOptions: [
+      { value: "practice", label: "Practice" },
+      { value: "zh-ime", label: "Chinese & IME" },
+      { value: "desktop-monitor", label: "Desktop Monitor" },
+      { value: "profile", label: "Stats" },
+      { value: "website", label: "Website" },
+      { value: "other", label: "Other" },
+    ],
     bodyLabel: "Suggestion or issue *",
     bodyPlaceholder: "Tell us what you'd like to see or what went wrong...",
-    contactLabel: "Contact (optional)",
+    bodyPrivacyNotice:
+      "Issue descriptions are posted publicly on GitHub Issues — please avoid including personal details.",
+    contactLabel: "Contact (optional · maintainer only)",
     contactPlaceholder: "Email / GitHub handle (optional)",
+    contactPrivacyHint:
+      "Never shown in the public GitHub Issue — stored privately for follow-up only.",
+    envNote:
+      "Non-personal environment info (page, OS/browser) is attached automatically — zero typing content.",
     submit: "Submit Feedback",
     submitting: "Submitting...",
     successTitle: "Feedback received",
     successDesc: "Thank you! Your feedback is now tracked on our public list.",
+    successContactSaved:
+      "Your contact details were stored privately in the maintainer-only repo — never shown in any public Issue.",
     viewIssue: "View Issue",
     close: "Close",
     fallbackGithub: "Open on GitHub",

@@ -1,25 +1,83 @@
 interface Env {
   GITHUB_TOKEN?: string;
   FEEDBACK_REPO?: string;
+  PRIVATE_FEEDBACK_REPO?: string;
+}
+
+interface FeedbackEnvInfo {
+  source?: string;
+  pagePath?: string;
+  appVersion?: string;
+  desktopStatus?: string;
+  mode?: string;
+  platform?: string;
+  viewport?: string;
 }
 
 interface FeedbackPayload {
   category?: string;
+  area?: string;
   title?: string;
   body?: string;
   contact?: string;
+  envInfo?: FeedbackEnvInfo;
   imeOrMode?: string;
   website?: string; // honeypot field
   locale?: string;
 }
 
 const VALID_CATEGORIES = new Set(["bug", "feature", "ime", "other"]);
-const CATEGORY_LABELS: Record<string, { label: string; prefix: string }> = {
-  bug: { label: "bug", prefix: "[Bug]" },
-  feature: { label: "enhancement", prefix: "[Feature]" },
-  ime: { label: "ime-support", prefix: "[IME]" },
-  other: { label: "feedback", prefix: "[Feedback]" },
+const CATEGORY_META: Record<string, { label: string; prefix: string; name: string }> = {
+  bug: { label: "bug", prefix: "[Bug]", name: "Bug 反馈" },
+  feature: { label: "enhancement", prefix: "[Feature]", name: "功能建议" },
+  ime: { label: "ime-support", prefix: "[IME]", name: "输入法 / 双拼" },
+  other: { label: "feedback", prefix: "[Feedback]", name: "其他反馈" },
 };
+
+const VALID_AREAS = new Set([
+  "practice",
+  "zh-ime",
+  "desktop-monitor",
+  "profile",
+  "website",
+  "other",
+]);
+const AREA_META: Record<string, { tag: string; name: string }> = {
+  practice: { tag: "[练习页]", name: "网页练习" },
+  "zh-ime": { tag: "[中文/双拼]", name: "中文输入与双拼" },
+  "desktop-monitor": { tag: "[桌面监控]", name: "桌面监控端" },
+  profile: { tag: "[统计图表]", name: "统计与进度" },
+  website: { tag: "[官网]", name: "官网与下载" },
+  other: { tag: "[其他]", name: "其他板块" },
+};
+
+const ALLOWED_EXACT_ORIGINS = new Set([
+  "https://keytrace.me",
+  "https://www.keytrace.me",
+  "https://app.keytrace.me",
+]);
+
+function resolveAllowedOrigin(request: Request): string | null {
+  const origin = request.headers.get("Origin");
+  if (!origin) return null;
+  if (ALLOWED_EXACT_ORIGINS.has(origin)) return origin;
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) {
+    return origin;
+  }
+  return null;
+}
+
+function buildCorsHeaders(request: Request): Record<string, string> {
+  const allowedOrigin = resolveAllowedOrigin(request);
+  if (!allowedOrigin) return {};
+  return {
+    "Access-Control-Allow-Origin": allowedOrigin,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
 
 // Lightweight per-isolate rate limit (best-effort across Cloudflare Workers isolates)
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
@@ -36,7 +94,6 @@ function isRateLimited(ip: string, now: number): boolean {
   recent.push(now);
   ipHits.set(ip, recent);
 
-  // Prevent unbounded memory growth
   if (ipHits.size > 500) {
     const oldestKey = ipHits.keys().next().value;
     if (oldestKey) ipHits.delete(oldestKey);
@@ -44,15 +101,55 @@ function isRateLimited(ip: string, now: number): boolean {
   return false;
 }
 
-function jsonResponse(data: unknown, status = 200): Response {
+function cleanText(value: unknown, maxLen: number): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/\r\n/g, "\n").trim().slice(0, maxLen);
+}
+
+function cleanSingleLine(value: unknown, maxLen: number): string {
+  return cleanText(value, maxLen).replace(/[\r\n]+/g, " ").trim();
+}
+
+function jsonResponse(request: Request, data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
+      ...buildCorsHeaders(request),
     },
   });
 }
+
+async function createGitHubIssue(
+  repo: string,
+  token: string,
+  payload: { title: string; body: string; labels?: string[] },
+): Promise<{ ok: boolean; status: number; html_url?: string; number?: number }> {
+  const res = await fetch(`https://api.github.com/repos/${repo}/issues`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "User-Agent": "keytrace-site-feedback",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    return { ok: false, status: res.status };
+  }
+  const data = (await res.json()) as { html_url?: string; number?: number };
+  return { ok: true, status: res.status, html_url: data.html_url, number: data.number };
+}
+
+export const onRequestOptions: PagesFunction<Env> = async ({ request }) => {
+  return new Response(null, {
+    status: 204,
+    headers: buildCorsHeaders(request),
+  });
+};
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
   const { request, env } = context;
@@ -61,12 +158,12 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   try {
     payload = (await request.json()) as FeedbackPayload;
   } catch {
-    return jsonResponse({ ok: false, error: "invalid_json" }, 400);
+    return jsonResponse(request, { ok: false, error: "invalid_json" }, 400);
   }
 
   // Honeypot check: silently pretend success to avoid tipping off bots
   if (typeof payload.website === "string" && payload.website.trim().length > 0) {
-    return jsonResponse({ ok: true, accepted: true }, 200);
+    return jsonResponse(request, { ok: true, accepted: true }, 200);
   }
 
   const clientIp =
@@ -75,87 +172,131 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     "unknown";
 
   if (isRateLimited(clientIp, Date.now())) {
-    return jsonResponse({ ok: false, error: "rate_limited" }, 429);
+    return jsonResponse(request, { ok: false, error: "rate_limited" }, 429);
   }
 
   const category =
     typeof payload.category === "string" && VALID_CATEGORIES.has(payload.category)
       ? payload.category
+      : "other";
+  const area =
+    typeof payload.area === "string" && VALID_AREAS.has(payload.area)
+      ? payload.area
       : null;
-  const rawTitle = typeof payload.title === "string" ? payload.title.trim() : "";
-  const body = typeof payload.body === "string" ? payload.body.trim() : "";
-  const contact = typeof payload.contact === "string" ? payload.contact.trim() : "";
-  const imeOrMode =
-    typeof payload.imeOrMode === "string" ? payload.imeOrMode.trim() : "";
+  const rawTitle = cleanSingleLine(payload.title, 120);
+  const body = cleanText(payload.body, 3000);
+  const contact = cleanSingleLine(payload.contact, 120);
+  const imeOrMode = cleanSingleLine(payload.imeOrMode, 120);
   const locale = payload.locale === "en" ? "en" : "zh";
 
   if (body.length < 4 || body.length > 3000) {
-    return jsonResponse({ ok: false, error: "invalid_body" }, 400);
+    return jsonResponse(request, { ok: false, error: "invalid_body" }, 400);
   }
 
   const token = env.GITHUB_TOKEN?.trim();
   if (!token) {
-    return jsonResponse({ ok: false, error: "server_not_configured" }, 503);
+    return jsonResponse(request, { ok: false, error: "server_not_configured" }, 503);
   }
 
-  const repo = env.FEEDBACK_REPO?.trim() || "428581985-cyber/keytrace-web";
+  const publicRepo = env.FEEDBACK_REPO?.trim() || "428581985-cyber/keytrace-web";
+  const privateRepo =
+    env.PRIVATE_FEEDBACK_REPO?.trim() || "428581985-cyber/keytrace-feedback-private";
+
   const firstLine =
     body
-      .split(/\r?\n/)
+      .split("\n")
       .map((line) => line.trim())
       .find(Boolean) ?? body;
   const derivedTitle =
     rawTitle.length >= 3
-      ? rawTitle.slice(0, 120)
+      ? rawTitle
       : firstLine.length > 48
         ? `${firstLine.slice(0, 48)}…`
         : firstLine;
-  const meta = category ? CATEGORY_LABELS[category] : null;
-  const issueTitle = `${meta ? meta.prefix : "[Feedback]"} ${derivedTitle}`;
-  const labels = meta ? ["user-feedback", meta.label] : ["user-feedback"];
 
-  const issueLines = [
+  const categoryMeta = CATEGORY_META[category] ?? CATEGORY_META.other;
+  const areaMeta = area ? AREA_META[area] : null;
+  const issueTitle = `${categoryMeta.prefix}${areaMeta ? areaMeta.tag : ""} ${derivedTitle}`;
+  const labels = ["user-feedback", categoryMeta.label];
+
+  const envInfo = payload.envInfo && typeof payload.envInfo === "object" ? payload.envInfo : {};
+  const source = cleanSingleLine(envInfo.source, 64) || "keytrace.me";
+  const pagePath = cleanSingleLine(envInfo.pagePath, 120);
+  const appVersion = cleanSingleLine(envInfo.appVersion, 32);
+  const desktopStatus = cleanSingleLine(envInfo.desktopStatus, 64);
+  const mode = cleanSingleLine(envInfo.mode, 120) || imeOrMode;
+  const platform = cleanSingleLine(envInfo.platform, 120);
+  const viewport = cleanSingleLine(envInfo.viewport, 32);
+
+  // Public issue body: NEVER include the user's raw contact info!
+  const publicLines = [
     body,
     "",
     "---",
-    "**Submitted via keytrace.me (guest feedback)**",
+    `**Submitted via ${source} (guest feedback)**`,
+    `- Category: \`${category}\` (${categoryMeta.name})`,
+    areaMeta ? `- Area: \`${area}\` (${areaMeta.name})` : null,
     `- Locale: \`${locale}\``,
-    category ? `- Category: \`${category}\`` : null,
-    imeOrMode ? `- Input / Mode: ${imeOrMode.slice(0, 120)}` : null,
-    contact ? `- Contact: ${contact.slice(0, 120)}` : null,
+    pagePath ? `- Page: \`${pagePath}\`` : null,
+    appVersion ? `- App Version: \`${appVersion}\`` : null,
+    desktopStatus ? `- Desktop Monitor: \`${desktopStatus}\`` : null,
+    mode ? `- Input / Mode: ${mode}` : null,
+    platform ? `- Platform: ${platform}` : null,
+    viewport ? `- Viewport: \`${viewport}\`` : null,
+    contact ? "- Contact: _Provided privately (stored in maintainer-only repo)_" : null,
   ].filter(Boolean);
 
   try {
-    const ghRes = await fetch(`https://api.github.com/repos/${repo}/issues`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/vnd.github+json",
-        "User-Agent": "keytrace-site-feedback",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        title: issueTitle,
-        body: issueLines.join("\n"),
-        labels,
-      }),
+    const publicRes = await createGitHubIssue(publicRepo, token, {
+      title: issueTitle,
+      body: publicLines.join("\n"),
+      labels,
     });
 
-    if (!ghRes.ok) {
+    if (!publicRes.ok) {
       return jsonResponse(
-        { ok: false, error: "github_api_error", status: ghRes.status },
+        request,
+        { ok: false, error: "github_api_error", status: publicRes.status },
         502,
       );
     }
 
-    const created = (await ghRes.json()) as { html_url?: string; number?: number };
-    return jsonResponse({
+    let contactSaved = false;
+    if (contact.length > 0 && privateRepo) {
+      const refNum = publicRes.number ? `#${publicRes.number}` : "(unknown)";
+      const excerpt = body.length > 300 ? `${body.slice(0, 300)}…` : body;
+      const privateLines = [
+        `**Private Contact for Public Issue ${refNum}**`,
+        "",
+        `- **Contact**: ${contact}`,
+        publicRes.html_url ? `- **Public Issue**: ${publicRes.html_url}` : null,
+        `- **Category**: \`${category}\` (${categoryMeta.name})`,
+        areaMeta ? `- **Area**: \`${area}\` (${areaMeta.name})` : null,
+        `- **Source**: \`${source}\` (\`${locale}\`)`,
+        "",
+        "### Problem Excerpt",
+        excerpt,
+      ].filter(Boolean);
+
+      try {
+        const privRes = await createGitHubIssue(privateRepo, token, {
+          title: `[Contact] ${refNum} ${derivedTitle}`.slice(0, 200),
+          body: privateLines.join("\n"),
+        });
+        contactSaved = privRes.ok;
+      } catch {
+        contactSaved = false;
+      }
+    }
+
+    return jsonResponse(request, {
       ok: true,
-      issueUrl: created.html_url ?? null,
-      issueNumber: created.number ?? null,
+      issueUrl: publicRes.html_url ?? null,
+      issueNumber: publicRes.number ?? null,
+      contactProvided: contact.length > 0,
+      contactSaved,
     });
   } catch {
-    return jsonResponse({ ok: false, error: "upstream_unreachable" }, 502);
+    return jsonResponse(request, { ok: false, error: "upstream_unreachable" }, 502);
   }
 };
