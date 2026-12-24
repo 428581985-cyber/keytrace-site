@@ -2,6 +2,7 @@ import { Check, Copy, Download, ExternalLink, Terminal } from "lucide-react";
 import { useState } from "react";
 import { useLatestRelease } from "../hooks/useLatestRelease";
 import { useI18n } from "../i18n";
+import { trackSiteEvent } from "../utils/telemetry";
 
 const SUITE_INSTALL_CMD =
   "irm https://raw.githubusercontent.com/428581985-cyber/keytrace-web/main/scripts/install-suite.ps1 | iex";
@@ -87,7 +88,8 @@ export function DownloadSection() {
               <a
                 href="https://app.keytrace.me/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener"
+                onClick={() => trackSiteEvent("cta_practice")}
                 className="cta-primary w-full inline-flex items-center justify-center gap-2 rounded-[2px] px-4 py-3 text-sm sm:text-base font-semibold"
               >
                 <span>{d.online.cta}</span>
@@ -154,7 +156,10 @@ export function DownloadSection() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => handleCopy("suite", SUITE_INSTALL_CMD)}
+                  onClick={() => {
+                    trackSiteEvent("cta_download");
+                    void handleCopy("suite", SUITE_INSTALL_CMD);
+                  }}
                   className="keycap-btn shrink-0 inline-flex items-center gap-1 rounded-[2px] border px-2 py-1 text-xs font-medium"
                   style={{
                     backgroundColor: "var(--bg-elevated)",
@@ -176,6 +181,7 @@ export function DownloadSection() {
                   href={release.exeDownloadUrl ?? release.zipDownloadUrl ?? release.releaseUrl}
                   target={release.exeDownloadUrl || release.zipDownloadUrl ? undefined : "_blank"}
                   rel={release.exeDownloadUrl || release.zipDownloadUrl ? undefined : "noreferrer"}
+                  onClick={() => trackSiteEvent("cta_download")}
                   className="keycap-btn min-w-0 flex-1 inline-flex items-center justify-center gap-1.5 rounded-[2px] border px-3 py-2.5 text-xs sm:text-sm font-semibold text-[var(--text-primary)] whitespace-nowrap"
                   style={{
                     backgroundColor: "var(--bg-elevated)",
@@ -196,6 +202,7 @@ export function DownloadSection() {
                 {release.exeDownloadUrl && release.zipDownloadUrl ? (
                   <a
                     href={release.zipDownloadUrl}
+                    onClick={() => trackSiteEvent("cta_download")}
                     className="keycap-btn shrink-0 inline-flex items-center justify-center gap-1 rounded-[2px] border px-2.5 py-2.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap"
                     style={{
                       backgroundColor: "var(--bg-base)",

@@ -1,6 +1,7 @@
 import { ArrowDownToLine, Play } from "lucide-react";
 import type { Theme } from "../hooks/useTheme";
 import { useI18n } from "../i18n";
+import { trackSiteEvent } from "../utils/telemetry";
 
 interface HeroSectionProps {
   theme: Theme;
@@ -53,7 +54,8 @@ export function HeroSection({ theme }: HeroSectionProps) {
             <a
               href="https://app.keytrace.me/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener"
+              onClick={() => trackSiteEvent("cta_practice")}
               className="cta-primary inline-flex items-center justify-center gap-2 rounded-[2px] px-6 py-3 text-base font-semibold"
             >
               <Play className="h-4 w-4" />

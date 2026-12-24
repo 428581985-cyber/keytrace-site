@@ -128,8 +128,8 @@ export const enCopy: SiteCopy = {
         desc: "Automatically pauses inside password managers, password fields, and any desktop apps you one-click exclude in Settings.",
       },
       {
-        title: "Zero cloud upload & open source",
-        desc: "Pure static PWA + local processing that works offline. Inspect every line on GitHub or build it yourself anytime.",
+        title: "Zero content upload & open source",
+        desc: "Desktop & self-hosted builds are 100% offline with zero telemetry; the hosted web demo collects only anonymous visit/lesson counts (zero keystrokes or text). Inspect the full source on GitHub.",
       },
     ],
     avNote:
