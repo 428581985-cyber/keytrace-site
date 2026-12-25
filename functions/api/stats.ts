@@ -48,7 +48,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 
   if (userFilter) {
     const rows = await env.DB.prepare(
-      `SELECT datetime(ts, '+8 hours') AS time_cst, host, event, mode, duration_sec, country, os, ref
+      `SELECT datetime(ts, 'unixepoch', '+8 hours') AS time_cst, host, event, mode, duration_sec, country, os, ref
        FROM events WHERE anon_id = ? ORDER BY ts DESC LIMIT 100`,
     )
       .bind(userFilter)
