@@ -134,6 +134,11 @@ function renderPageHtml(template, route, renderedBody) {
       /\s*<link\s+rel="alternate"\s+hreflang="[^"]*"\s+href="[^"]*"\s*\/>/g,
       "",
     );
+  } else {
+    html = html.replace(
+      "</head>",
+      '    <link rel="preload" as="image" href="/media/keytrace-official-poster.webp" fetchpriority="high" />\n  </head>',
+    );
   }
   return html;
 }
