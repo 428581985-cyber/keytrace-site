@@ -11,9 +11,14 @@ export function PrivacySection() {
       style={{ borderColor: "var(--border-subtle)" }}
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
-        <h2 className="text-2xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.16]">
-          {p.title}
-        </h2>
+        <div className="max-w-3xl">
+          <h2 className="text-2xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.16]">
+            {p.title}
+          </h2>
+          <p className="mt-3 sm:mt-4 text-base sm:text-xl leading-relaxed text-[var(--text-secondary)]">
+            {p.subtitle}
+          </p>
+        </div>
 
         {/* Sharp architectural 2x2 grid — zero rounded boxes, zero CLI/jargon */}
         <div

@@ -136,6 +136,8 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
   };
 
   const activeAnchor = tab.anchors[clampedIdx] ?? tab.anchors[0];
+  const activeSrc = getSliceSrc(tab.id, activeAnchor.id, locale, theme);
+  const showLocaleVideoNote = locale === "en" && activeSrc.endsWith(".mp4");
   const [activeW, activeH] = getSliceDimensions(tab.id, activeAnchor.id, locale);
 
   const slideHeights = tab.anchors.map((a) => {
@@ -314,11 +316,13 @@ export function ShowcaseSection({ theme }: ShowcaseSectionProps) {
                   borderColor: "var(--border-subtle)",
                 }}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <span className="font-mono font-semibold tabular-nums text-[var(--accent-emerald)]">
                     {activeAnchor.num} / 0{tab.anchors.length}
                   </span>
-                  <span className="hidden sm:inline text-[var(--text-muted)]">{s.wheelHint}</span>
+                  <span className="hidden sm:inline text-[var(--text-muted)]">
+                    {showLocaleVideoNote ? s.videoLocaleNote : s.wheelHint}
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-2">

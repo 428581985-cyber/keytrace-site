@@ -33,8 +33,8 @@ function PageShell() {
         <HeroSection theme={theme} />
         <AttributionSection />
         <PracticeAdvantageSection />
-        <PrivacySection />
         <ShowcaseSection theme={theme} />
+        <PrivacySection />
         <DownloadSection />
         <FaqSection />
       </main>

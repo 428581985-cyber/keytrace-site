@@ -21,8 +21,8 @@ export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
   const links = [
     { href: "#attribution", label: copy.nav.attribution },
     { href: "#practice", label: copy.nav.practice },
-    { href: "#privacy", label: copy.nav.privacy },
     { href: "#showcase", label: copy.nav.showcase },
+    { href: "#privacy", label: copy.nav.privacy },
     { href: "#download", label: copy.nav.download },
     { href: "#faq", label: copy.nav.faq },
   ];

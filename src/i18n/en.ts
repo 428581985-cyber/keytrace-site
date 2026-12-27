@@ -2,10 +2,10 @@ import type { SiteCopy } from "./zh";
 
 export const enCopy: SiteCopy = {
   nav: {
-    attribution: "Attribution",
-    practice: "Web Trainer",
-    privacy: "Privacy",
+    attribution: "How It Adapts",
+    practice: "Modes",
     showcase: "Screens",
+    privacy: "Privacy",
     download: "Get Started",
     faq: "FAQ",
     feedback: "Feedback",
@@ -16,18 +16,23 @@ export const enCopy: SiteCopy = {
     langSwitch: "中文",
   },
   hero: {
-    badge: "Web & Docker on macOS · Linux · Windows  |  Windows Daily Monitor",
-    titleLine1: "Find the weak keys",
-    titleLine2: "typing drills never see",
+    badge: "Free · Open Source · Ad-Free  |  Standalone Web on Every OS · Optional Windows Desktop",
+    titleLine1: "Let everyday typing",
+    titleLine2: "shape your next drill",
     subtitle:
-      "Practice Pinyin, decoupled Shuangpin, English, and 13 coding languages right in your browser on any OS — and pair the local Windows collector to turn everyday slip-ups into targeted drills.",
+      "The web trainer adapts to your practice rhythm. Pair the optional Windows desktop app to bring keys you frequently mistype or hesitate on straight into your next session.",
     practiceOnlineCta: "Practice Online",
+    videoCta: "Watch on Bilibili",
     primaryCta: "Download & Deploy",
-    secondaryCta: "Why It Works",
+    secondaryCta: "See How It Works",
+    videoOverlayTitle: "Play Official Product Film",
+    videoOverlaySub: "See in 88 seconds how everyday typing changes your next lesson",
+    videoStageCaption: "KeyTrace Official Film · 1080p",
+    videoBilibiliAlt: "Watch on Bilibili",
     pillars: [
-      { title: "Works on Every OS", desc: "Web & Docker on macOS, Linux, and Windows" },
-      { title: "Real-World Attribution", desc: "Local Windows collector filters edits & pauses" },
-      { title: "Every Mode Built In", desc: "Pinyin · Shuangpin · English · 13 Coding Languages" },
+      { title: "Web Works Standalone", desc: "Free, open source, ad-free on macOS, Linux & Windows" },
+      { title: "Optional Daily Loop", desc: "Windows desktop app brings real-world slips into drills" },
+      { title: "Five Typing Modes", desc: "Pinyin · Decoupled Shuangpin · English · Code · Numbers" },
     ],
   },
   hud: {
@@ -39,43 +44,89 @@ export const enCopy: SiteCopy = {
     restore: "Live Key",
   },
   attribution: {
-    title: "Not every Backspace means you missed a key",
+    title: "Weak keys go straight into your next drill",
     subtitle:
-      "Accuracy in practice tools often lies. KeyTrace separates four common kinds of Backspace so only genuine weak keys enter your drills.",
-    rows: [
-      {
-        title: "Genuine finger slip",
-        verdict: "✓ Counted",
-        tone: "coral",
-        detail:
-          "Deleted and immediately replaced with a different character in place — boosted in your next practice drill.",
-      },
-      {
-        title: "Changed your mind",
-        verdict: "✕ Ignored",
-        tone: "emerald",
-        detail:
-          "Deleting brackets while rewriting code or rephrasing a sentence never pollutes your weak-key rank.",
-      },
-      {
-        title: "Stopped to think",
-        verdict: "✕ No false pause",
-        tone: "blue",
-        detail:
-          "Adapts to how fast you personally press each key, so thinking pauses don't look like clumsy fingers.",
-      },
-      {
-        title: "Wrong IME candidate",
-        verdict: "↔ Tracked separately",
-        tone: "amber",
-        detail:
-          "Mistyped candidate numbers after spelling correctly are tracked on their own without hurting key accuracy.",
-      },
-    ],
+      "Whether from web practice or everyday typing, whichever key slows you down automatically gets extra reps next round.",
+    diagram: {
+      targetKey: "L",
+      leftTag: "Daily Typing / Web Practice",
+      leftMetric: "382 ms · 1 typo",
+      leftTitle: "L key drags behind",
+      leftCaption: "Slow latency and a confirmed miss across 14 hits",
+      algoLabel: "Adaptive Engine",
+      algoBoost: "1.8× weight",
+      algoSampleNote: "sample",
+      rightTag: "Next Drill",
+      rightBadge: "Boosted L reps",
+      drillWords: ["fellow", "partially", "politely"],
+      rightTitle: "Prompt leans into L",
+      rightCaption: "Natural words reinforce the weak key, then relax once mastered",
+    },
   },
   practice: {
-    title: "Built to fix what ordinary typing sites miss",
-    subtitle: "No static word lists or blind repetition — every session targets your real bottlenecks.",
+    title: "Five modes built for everyday typing",
+    subtitle:
+      "Chinese Pinyin, Shuangpin, English, Code symbols, and Numbers each have dedicated models — with clear boundaries on which modes read daily desktop stats.",
+    modesTitle: "Switch modes to inspect real screens",
+    tryModeCta: "Try in Web Trainer",
+    modes: [
+      {
+        id: "quanpin",
+        label: "Full Pinyin",
+        title: "Full Pinyin & fuzzy-pinyin drills",
+        scopeBadge: "Daily loop supported",
+        scopeTone: "emerald",
+        desc: "Built for everyday Full Pinyin typists too: natural high-frequency Chinese phrases, fuzzy-pinyin contrast drills, and weak-key targeting.",
+        image: "/media/mode-quanpin.webp",
+        width: 1400,
+        height: 1136,
+      },
+      {
+        id: "shuangpin",
+        label: "Shuangpin",
+        title: "Initials and finals trained separately",
+        scopeBadge: "Daily loop supported",
+        scopeTone: "emerald",
+        desc: "Supports Xiaohe, Microsoft, Ziranma, and Sogou layouts. Shuangpin is one example where KeyTrace splits initials and finals on the same key into separate mastery tracks.",
+        image: "/media/mode-shuangpin.webp",
+        width: 1400,
+        height: 1323,
+      },
+      {
+        id: "english",
+        label: "English",
+        title: "Progressive unlock & natural vocabulary",
+        scopeBadge: "Daily loop supported",
+        scopeTone: "emerald",
+        desc: "Starts with high-frequency core keys and unlocks progressively while bypassing IME interference — combining in-app and optional daily English stats.",
+        image: "/media/mode-english.webp",
+        width: 1400,
+        height: 936,
+      },
+      {
+        id: "code",
+        label: "Code Symbols",
+        title: "13 languages & symbol-weighted snippets",
+        scopeBadge: "Partial daily symbol feedback",
+        scopeTone: "amber",
+        desc: "Grammar-synthesized snippets across 13 programming languages (Python, TypeScript, Go, Rust, etc.) targeting brackets, arrows, and operators — with selected common symbols linked to daily desktop feedback.",
+        image: "/media/mode-code.webp",
+        width: 1400,
+        height: 999,
+      },
+      {
+        id: "numbers",
+        label: "Numbers",
+        title: "Realistic numeric sequences",
+        scopeBadge: "Web-only adaptation",
+        scopeTone: "neutral",
+        desc: "Benford-weighted 3–6 digit sequences. Kept strictly isolated from noisy daily typing — adapts solely to your in-browser practice performance.",
+        image: "/media/mode-numbers.webp",
+        width: 1400,
+        height: 898,
+      },
+    ],
+    advantagesTitle: "Why practice sticks",
     whitepaperLead:
       "Built on P-burst segmentation, KSPC, 7-day decayed EMA, and Empirical-Bayes targeting",
     whitepaperCta: "Read Algorithm Whitepaper",
@@ -86,9 +137,9 @@ export const enCopy: SiteCopy = {
         desc: "Keys you stumble on while chatting or coding all day become top priority when you open the trainer.",
       },
       {
-        title: "Chinese, Code, and Numbers built in",
-        tag: "Every Mode",
-        desc: "Goes beyond English: supports Full Pinyin & Shuangpin (with initials and finals trained separately), 13 coding languages, and realistic numbers.",
+        title: "Initials & finals never blurred together",
+        tag: "Role Decoupling",
+        desc: "Tracks initial and final roles on the same Shuangpin keycap separately so a fast initial never hides a sluggish final.",
       },
       {
         title: "Unlock one key at a time",
@@ -106,42 +157,53 @@ export const enCopy: SiteCopy = {
         desc: "No green badge from a lucky streak — rusty keys automatically cycle back for a quick refresher.",
       },
       {
-        title: "100% local, zero ads or clutter",
+        title: "Clean, ad-free, no sign-up",
         tag: "Focused",
         desc: "No cloud accounts, no popups, no distractions — built strictly for focused 10-minute sessions.",
       },
     ],
   },
   privacy: {
-    title: "Our Privacy Promise",
+    title: "Data Boundaries & Privacy",
+    subtitle:
+      "We clearly separate local typing statistics, anonymous web visit counts, and public feedback — with full source open for audit.",
     items: [
       {
-        title: "Zero plaintext on disk",
-        desc: "Desktop attributes typos in memory and discards text immediately — %USERPROFILE%\\.keytrace\\ never stores your chats or documents.",
+        title: "Zero plaintext saved in keystroke logs",
+        desc: "The desktop app attributes typos in memory and discards typed text immediately — %USERPROFILE%\\.keytrace\\ stores only aggregated key stats, never your chats or documents.",
       },
       {
-        title: "Zero plaintext in browser (DevTools verifiable)",
-        desc: "app.keytrace.me reads only aggregated local key stats (hits, misses, IKI) over loopback — even DevTools network logs contain zero typed text.",
+        title: "Web trainer reads local summaries only",
+        desc: "app.keytrace.me reads only aggregated hits, misses, and latency over localhost loopback — verifiable anytime in browser DevTools.",
       },
       {
-        title: "Skips passwords & excluded apps",
-        desc: "Automatically pauses inside password managers, password fields, and any desktop apps you one-click exclude in Settings.",
+        title: "App exclusions & one-key pause",
+        desc: "Automatically skips password managers and password fields, lets you exclude any app in Settings, and pauses instantly with a shortcut.",
       },
       {
-        title: "Zero content upload & open source",
-        desc: "Desktop & self-hosted builds are 100% offline with zero telemetry; the hosted web demo collects only anonymous visit/lesson counts (zero keystrokes or text). Inspect the full source on GitHub.",
+        title: "Clear online & feedback boundaries",
+        desc: "The hosted web app tracks only anonymous visit/lesson counts (zero keystrokes or text). Guest feedback needs no GitHub login — issue descriptions are public while optional contact details are stored privately.",
       },
     ],
     avNote:
-      "About antivirus alerts: because KeyTrace measures global keystrokes locally, some antivirus tools may flag it. The entire codebase is open source with zero network uploads — inspect or build it yourself anytime.",
+      "About antivirus alerts: because the unsigned Windows desktop app hooks local keystrokes for statistics, some scanners may show heuristic warnings. The desktop collector sends zero data externally, and all source code is open to audit or build yourself.",
     avFaqLink: "See SHA256 verification & build instructions in the FAQ below",
   },
   showcase: {
     title: "Real Product Tour",
     wheelHint: "Click right rail or buttons to switch",
+    videoLocaleNote: "Note: screen recording shows Chinese UI; full English UI is built in.",
     prevBtn: "Prev",
     nextBtn: "Next",
     tabs: [
+      {
+        id: "desktop",
+        label: "Desktop & Mini HUD",
+        anchors: [
+          { id: "hud-demo", num: "01", label: "Mini HUD Live Demo" },
+          { id: "native", num: "02", label: "Desktop Main Window" },
+        ],
+      },
       {
         id: "monitor",
         label: "Keyboard Monitor",
@@ -163,20 +225,12 @@ export const enCopy: SiteCopy = {
           { id: "shuangpin-demo", num: "05", label: "Live Shuangpin Practice" },
         ],
       },
-      {
-        id: "desktop",
-        label: "Desktop & Mini HUD",
-        anchors: [
-          { id: "hud-demo", num: "01", label: "Mini HUD Live Demo" },
-          { id: "native", num: "02", label: "Desktop Main Window" },
-        ],
-      },
     ],
   },
   download: {
     title: "Choose Your Setup",
     subtitle:
-      "Practice instantly on any OS in the browser; on Windows add the ~10–20 MB lightweight desktop monitor that auto-bridges to app.keytrace.me — or self-host offline via Docker.",
+      "Start right in the browser on any OS; optionally add the lightweight Windows desktop app for daily stats, or self-host offline via Docker.",
     copyCmd: "Copy",
     copiedCmd: "Copied",
     downloadExe: "Download Installer (.exe)",
@@ -188,22 +242,22 @@ export const enCopy: SiteCopy = {
       badge: "Every OS",
       platforms: "macOS · Linux · Windows",
       points: [
-        "Start practicing immediately in any modern browser",
-        "Full Pinyin, decoupled Shuangpin, English & 13 coding modes",
-        "Progress stays in local browser storage, zero ads or sign-ups",
+        "Start practicing immediately — free, open source, ad-free",
+        "Full Pinyin, decoupled Shuangpin, English, 13 coding modes & Numbers",
+        "Progress stays in local browser storage with no sign-up required",
         "Works offline as an installed PWA after your first visit",
       ],
       cta: "Open app.keytrace.me",
     },
     windows: {
-      title: "Windows Lightweight Desktop Monitor",
-      badge: "Recommended · Daily Loop",
+      title: "Windows Lightweight Desktop",
+      badge: "Optional · Daily Stats",
       platforms: "Windows 10 / 11 x64",
       points: [
-        "Pure lightweight desktop app — installer is only ~10–20 MB",
-        "Auto-bridges with app.keytrace.me and feeds your real weak keys",
-        "Daytime coding & chat slips automatically shape tonight's drills",
-        "100% local JSONL storage on disk, never uploaded",
+        "Lightweight desktop app — installer is only ~10–20 MB",
+        "Auto-bridges over localhost to app.keytrace.me with your weak keys",
+        "Separates real slips from edits/pauses and supports app exclusions",
+        "Zero plaintext saved or uploaded — only aggregated local stats",
       ],
       cmdLabel: "One-line PowerShell install:",
     },
@@ -226,7 +280,7 @@ export const enCopy: SiteCopy = {
       {
         question: "Why does Windows SmartScreen or my antivirus warn me? How can I verify safety?",
         answer:
-          "Because the desktop collector uses global input hooks for local keystroke telemetry and unsigned indie executables commonly trigger SmartScreen or heuristic flags. Every GitHub Release includes SHA256SUMS.txt so you can verify hashes with Get-FileHash .\\file.zip -Algorithm SHA256, and every line of source code is open on GitHub with zero telemetry uploads if you prefer to compile locally.",
+          "Because the desktop app uses global input hooks for local keystroke telemetry and unsigned indie executables commonly trigger SmartScreen or heuristic flags. Every GitHub Release includes SHA256SUMS.txt so you can verify hashes with Get-FileHash .\\file -Algorithm SHA256, and every line of source code is open on GitHub with zero external uploads from the desktop collector if you prefer to compile locally.",
       },
       {
         question: "How much CPU and RAM does the Windows collector use in the background?",
@@ -234,19 +288,19 @@ export const enCopy: SiteCopy = {
           "The collector is written in native .NET 8 using event-driven Win32 Raw Input with no polling loops. Measured on host, resident memory sits around 40–50 MB, idle CPU usage is near 0%, and normal typing averages well under 1%. If you use app.keytrace.me or Docker only, there is zero background desktop process.",
       },
       {
-        question: "Is it easy to uninstall cleanly without leaving background tasks or registry clutter?",
+        question: "Is it easy to uninstall cleanly without leaving background tasks or clutter?",
         answer:
-          "Yes. The lightweight Windows installer and portable zip write no system-wide registry keys, and you can uninstall cleanly from Windows Settings or delete the portable folder at any time. All local configuration and telemetry live in %USERPROFILE%\\.keytrace\\ — remove that folder to erase all local data.",
+          "Yes. Both the lightweight Windows installer (.exe) and portable zip (.zip) disable auto-start by default — uninstall via Windows Settings or delete the portable folder anytime. All local config and aggregated stats live in %USERPROFILE%\\.keytrace\\; remove that folder to erase all local data.",
       },
       {
         question: "Can I use KeyTrace on macOS or Linux?",
         answer:
-          "Yes. Both app.keytrace.me and the Docker self-hosted edition run natively on macOS, Linux, and Windows with full support for Pinyin, decoupled Shuangpin, English, Numbers, and 13 coding languages. Only the automatic background keystroke collector is Windows-specific right now.",
+          "Yes. Both app.keytrace.me and the Docker self-hosted edition run natively on macOS, Linux, and Windows with full support for Pinyin, decoupled Shuangpin, English, Numbers, and 13 coding languages. Only the optional background desktop collector is Windows-specific right now.",
       },
       {
         question: "I only type Full Pinyin or code in English — is this only for Shuangpin users?",
         answer:
-          "Not at all. Shuangpin initial/final decoupling is just one dedicated feature. Full Pinyin (with fuzzy-pinyin contrast drills), adaptive English vocabulary, Benford-weighted Numbers, and grammar-synthesized snippets across 13 programming languages are built in as first-class modes.",
+          "Not at all. Shuangpin initial/final decoupling is just one dedicated example. Full Pinyin (with fuzzy-pinyin contrast drills), adaptive English vocabulary, 13 coding languages (selected common symbols connect to daily feedback), and web-adapted Numbers are built in as first-class modes.",
       },
       {
         question: "How does KeyTrace relate to upstream keybr.com and what licenses apply?",
@@ -302,8 +356,8 @@ export const enCopy: SiteCopy = {
     },
   },
   footer: {
-    tagline: "Cross-platform adaptive typing trainer & Windows local-first keystroke attribution.",
-    copyright: "KeyTrace · 100% Local-First · Open Source (MIT & AGPL-3.0)",
+    tagline: "Let everyday typing shape your next drill · Cross-platform adaptive trainer & optional Windows attribution.",
+    copyright: "KeyTrace · Open Source (MIT & AGPL-3.0)",
     whitepaper: "Algorithm Whitepaper",
     feedback: "Feedback",
     releases: "Releases",
