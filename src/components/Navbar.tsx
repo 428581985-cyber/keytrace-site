@@ -14,7 +14,9 @@ interface NavbarProps {
 }
 
 export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
-  const { copy, toggleLocale } = useI18n();
+  const { locale, copy } = useI18n();
+  const targetLocaleHref = locale === "zh" ? "/en/" : "/";
+  const targetLocaleHrefLang = locale === "zh" ? "en" : "zh-CN";
   const stars = useRepoStars();
   const showStarCount = stars !== null && stars >= STAR_DISPLAY_THRESHOLD;
 
@@ -60,19 +62,19 @@ export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={toggleLocale}
+          <a
+            href={targetLocaleHref}
+            hrefLang={targetLocaleHrefLang}
             className="keycap-btn inline-flex h-8 sm:h-9 items-center gap-1 rounded-[2px] border px-2 sm:px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap"
             style={{
               backgroundColor: "var(--bg-surface)",
               borderColor: "var(--border-subtle)",
             }}
-            aria-label="Toggle language"
+            aria-label={locale === "zh" ? "Switch to English" : "切换到简体中文"}
           >
             <Languages className="hidden sm:inline h-3.5 w-3.5" />
             <span className="font-mono">{copy.nav.langSwitch}</span>
-          </button>
+          </a>
 
           <button
             type="button"

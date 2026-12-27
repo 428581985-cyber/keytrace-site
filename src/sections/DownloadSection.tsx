@@ -9,7 +9,7 @@ const SUITE_INSTALL_CMD =
 const DOCKER_CMD = "docker compose up -d";
 
 export function DownloadSection() {
-  const { copy } = useI18n();
+  const { copy, appUrl } = useI18n();
   const d = copy.download;
   const { release } = useLatestRelease();
   const [copiedKey, setCopiedKey] = useState<"suite" | "docker" | null>(null);
@@ -86,7 +86,7 @@ export function DownloadSection() {
 
             <div className="mt-6 pt-5 border-t" style={{ borderColor: "var(--border-subtle)" }}>
               <a
-                href="https://app.keytrace.me/"
+                href={appUrl}
                 target="_blank"
                 rel="noopener"
                 onClick={() => trackSiteEvent("cta_practice")}

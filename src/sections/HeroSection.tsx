@@ -11,7 +11,7 @@ interface HeroSectionProps {
 const BILIBILI_VIDEO_URL = "https://www.bilibili.com/video/BV1vhS7zUECh/";
 
 export function HeroSection({ theme: _theme }: HeroSectionProps) {
-  const { copy } = useI18n();
+  const { copy, appUrl } = useI18n();
   const [isPlayingVideo, setIsPlayingVideo] = useState(false);
 
   return (
@@ -56,7 +56,7 @@ export function HeroSection({ theme: _theme }: HeroSectionProps) {
 
           <div className="mt-6 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
             <a
-              href="https://app.keytrace.me/"
+              href={appUrl}
               target="_blank"
               rel="noopener"
               onClick={() => trackSiteEvent("cta_practice")}

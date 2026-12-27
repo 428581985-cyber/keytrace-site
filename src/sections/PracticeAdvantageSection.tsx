@@ -26,7 +26,7 @@ const SCOPE_STYLES = {
 } as const;
 
 export function PracticeAdvantageSection() {
-  const { copy } = useI18n();
+  const { copy, appUrl } = useI18n();
   const p = copy.practice;
   const [activeModeId, setActiveModeId] = useState<PracticeModeId>("quanpin");
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -168,7 +168,7 @@ export function PracticeAdvantageSection() {
 
               <div className="mt-6 pt-5 border-t" style={{ borderColor: "var(--border-subtle)" }}>
                 <a
-                  href="https://app.keytrace.me/"
+                  href={appUrl}
                   target="_blank"
                   rel="noopener"
                   onClick={() => trackSiteEvent("cta_practice")}

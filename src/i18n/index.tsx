@@ -10,6 +10,7 @@ const EN_TITLE = "KeyTrace - Free Adaptive Online Typing Practice & Weak-Key Ana
 
 interface I18nContextValue {
   locale: Locale;
+  appUrl: string;
   copy: SiteCopy;
   toggleLocale: () => void;
 }
@@ -72,9 +73,11 @@ export function I18nProvider({
   }, []);
 
   const copy = locale === "zh" ? zhCopy : enCopy;
+  const appUrl =
+    locale === "en" ? "https://app.keytrace.me/en/" : "https://app.keytrace.me/";
 
   return (
-    <I18nContext.Provider value={{ locale, copy, toggleLocale }}>
+    <I18nContext.Provider value={{ locale, appUrl, copy, toggleLocale }}>
       {children}
     </I18nContext.Provider>
   );
