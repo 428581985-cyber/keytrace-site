@@ -4,7 +4,7 @@ import { Footer } from "./components/Footer";
 import { LiveKeyHud } from "./components/LiveKeyHud";
 import { Navbar } from "./components/Navbar";
 import { useTheme } from "./hooks/useTheme";
-import { I18nProvider } from "./i18n";
+import { I18nProvider, type Locale } from "./i18n";
 import { AttributionSection } from "./sections/AttributionSection";
 import { DownloadSection } from "./sections/DownloadSection";
 import { FaqSection } from "./sections/FaqSection";
@@ -45,9 +45,9 @@ function PageShell() {
   );
 }
 
-export default function App() {
+export default function App({ initialLocale }: { initialLocale?: Locale } = {}) {
   return (
-    <I18nProvider>
+    <I18nProvider initialLocale={initialLocale}>
       <PageShell />
     </I18nProvider>
   );

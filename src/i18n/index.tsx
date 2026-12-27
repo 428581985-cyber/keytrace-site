@@ -5,6 +5,8 @@ import { zhCopy, type SiteCopy } from "./zh";
 export type Locale = "zh" | "en";
 
 const STORAGE_KEY = "keytrace-locale";
+const ZH_TITLE = "KeyTrace - 免费在线打字练习，支持中文、英文、双拼与错键训练";
+const EN_TITLE = "KeyTrace - Free Adaptive Online Typing Practice & Weak-Key Analysis";
 
 interface I18nContextValue {
   locale: Locale;
@@ -14,21 +16,30 @@ interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-function readInitialLocale(): Locale {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "en" || saved === "zh") return saved;
-  } catch {
-    // ignore
+function resolveInitialLocale(initialLocale?: Locale): Locale {
+  if (initialLocale === "zh" || initialLocale === "en") {
+    return initialLocale;
+  }
+  if (typeof window !== "undefined") {
+    if (/^\/en(\/|$)/i.test(window.location.pathname)) {
+      return "en";
+    }
   }
   return "zh";
 }
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>(readInitialLocale);
+export function I18nProvider({
+  children,
+  initialLocale,
+}: {
+  children: ReactNode;
+  initialLocale?: Locale;
+}) {
+  const [locale, setLocale] = useState<Locale>(() => resolveInitialLocale(initialLocale));
 
   useEffect(() => {
     document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
+    document.title = locale === "zh" ? ZH_TITLE : EN_TITLE;
     try {
       localStorage.setItem(STORAGE_KEY, locale);
     } catch {
@@ -36,8 +47,28 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     }
   }, [locale]);
 
+  useEffect(() => {
+    const onPopState = () => {
+      setLocale(/^\/en(\/|$)/i.test(window.location.pathname) ? "en" : "zh");
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
   const toggleLocale = useCallback(() => {
-    setLocale((prev) => (prev === "zh" ? "en" : "zh"));
+    setLocale((prev) => {
+      const next: Locale = prev === "zh" ? "en" : "zh";
+      try {
+        const hash = window.location.hash || "";
+        const nextPath = next === "en" ? "/en/" : "/";
+        if (window.location.pathname !== nextPath) {
+          window.history.pushState(null, "", `${nextPath}${hash}`);
+        }
+      } catch {
+        // ignore history errors
+      }
+      return next;
+    });
   }, []);
 
   const copy = locale === "zh" ? zhCopy : enCopy;
