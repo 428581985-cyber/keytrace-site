@@ -105,10 +105,33 @@ export function Footer({ onOpenFeedback }: FooterProps) {
         </div>
 
         <div
-          className="mt-8 border-t pt-6 text-sm text-[var(--text-muted)]"
+          className="mt-8 border-t pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-[var(--text-muted)]"
           style={{ borderColor: "var(--border-subtle)" }}
         >
-          {copy.footer.copyright}
+          <span>{copy.footer.copyright}</span>
+          <nav
+            aria-label="Topic guides"
+            className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--text-secondary)]"
+          >
+            <a href="/weak-keys/" className="hover:text-[var(--text-primary)]">
+              日常错键分析
+            </a>
+            <a href="/chinese-typing/" className="hover:text-[var(--text-primary)]">
+              中文打字练习
+            </a>
+            <a href="/shuangpin/" className="hover:text-[var(--text-primary)]">
+              双拼练习与键位图
+            </a>
+            <a href="/shuangpin/xiaohe/" className="hover:text-[var(--text-primary)]">
+              小鹤双拼
+            </a>
+            <a href="/shuangpin/ziranma/" className="hover:text-[var(--text-primary)]">
+              自然码双拼
+            </a>
+            <a href="/shuangpin/shoudao/" className="hover:text-[var(--text-primary)]">
+              首道双拼
+            </a>
+          </nav>
         </div>
       </div>
     </footer>
