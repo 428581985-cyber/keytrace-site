@@ -3,6 +3,8 @@ interface Env {
   FEEDBACK_REPO?: string;
 }
 
+export type IssueStage = "submitted" | "todo" | "in_progress" | "completed" | "closed";
+
 interface GitHubIssueResponse {
   number?: number;
   title?: string;
@@ -11,6 +13,7 @@ interface GitHubIssueResponse {
   html_url?: string;
   updated_at?: string | null;
   closed_at?: string | null;
+  labels?: Array<{ name?: string } | string>;
   pull_request?: unknown;
 }
 
@@ -19,6 +22,8 @@ export interface IssueStatusItem {
   title: string;
   state: "open" | "closed";
   stateReason: string | null;
+  projectStatus: string | null;
+  stage: IssueStage;
   url: string;
   updatedAt: string | null;
   closedAt: string | null;
@@ -99,7 +104,204 @@ function buildGitHubHeaders(token: string | undefined): Record<string, string> {
   return headers;
 }
 
-async function fetchSingleIssue(
+function deriveIssueStage({
+  state,
+  stateReason,
+  projectStatus,
+  labels,
+}: {
+  state: "open" | "closed";
+  stateReason: string | null;
+  projectStatus: string | null;
+  labels: readonly string[];
+}): IssueStage {
+  if (state === "closed") {
+    const reason = (stateReason ?? "").toLowerCase();
+    if (reason === "not_planned" || reason === "duplicate") {
+      return "closed";
+    }
+    return "completed";
+  }
+
+  const pStatus = (projectStatus ?? "").trim().toLowerCase();
+  if (pStatus) {
+    if (
+      pStatus.includes("done") ||
+      pStatus.includes("complete") ||
+      pStatus.includes("resolved") ||
+      pStatus.includes("shipped")
+    ) {
+      return "completed";
+    }
+    if (
+      pStatus.includes("progress") ||
+      pStatus.includes("review") ||
+      pStatus.includes("doing") ||
+      pStatus.includes("working") ||
+      pStatus === "wip"
+    ) {
+      return "in_progress";
+    }
+    if (
+      pStatus.includes("todo") ||
+      pStatus.includes("to do") ||
+      pStatus.includes("ready") ||
+      pStatus.includes("backlog") ||
+      pStatus.includes("planned") ||
+      pStatus.includes("queued")
+    ) {
+      return "todo";
+    }
+  }
+
+  for (const rawLabel of labels) {
+    const label = rawLabel.trim().toLowerCase();
+    if (
+      label === "in-progress" ||
+      label === "in progress" ||
+      label === "status:in-progress" ||
+      label === "wip"
+    ) {
+      return "in_progress";
+    }
+    if (
+      label === "todo" ||
+      label === "status:todo" ||
+      label === "planned" ||
+      label === "backlog" ||
+      label === "ready"
+    ) {
+      return "todo";
+    }
+  }
+
+  return "submitted";
+}
+
+function normalizeStateReason(raw: unknown): string | null {
+  if (typeof raw !== "string" || !raw.trim()) return null;
+  return raw.trim().toLowerCase();
+}
+
+interface GraphQLIssueNode {
+  number?: number;
+  title?: string;
+  state?: string;
+  stateReason?: string | null;
+  url?: string;
+  updatedAt?: string | null;
+  closedAt?: string | null;
+  labels?: { nodes?: Array<{ name?: string } | null> | null } | null;
+  projectItems?: {
+    nodes?: Array<{
+      fieldValueByName?: { name?: string | null } | null;
+    } | null> | null;
+  } | null;
+}
+
+async function fetchViaGraphQL(
+  repo: string,
+  ids: readonly number[],
+  token: string,
+): Promise<{ issues: IssueStatusItem[]; notFound: number[] } | null> {
+  const [owner, name] = repo.split("/");
+  if (!owner || !name) return null;
+
+  const issueFragments = ids
+    .map(
+      (id) => `
+      i_${id}: issue(number: ${id}) {
+        number
+        title
+        state
+        stateReason
+        url
+        updatedAt
+        closedAt
+        labels(first: 20) { nodes { name } }
+        projectItems(first: 10) {
+          nodes {
+            fieldValueByName(name: "Status") {
+              ... on ProjectV2ItemFieldSingleSelectValue { name }
+            }
+          }
+        }
+      }`,
+    )
+    .join("\n");
+
+  const query = `query($owner: String!, $name: String!) {
+    repository(owner: $owner, name: $name) {
+      ${issueFragments}
+    }
+  }`;
+
+  try {
+    const res = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "User-Agent": "keytrace-site-feedback",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ query, variables: { owner, name } }),
+    });
+    if (!res.ok) return null;
+
+    const payload = (await res.json()) as {
+      data?: { repository?: Record<string, GraphQLIssueNode | null> | null } | null;
+      errors?: Array<{ type?: string; message?: string; path?: unknown[] }>;
+    };
+    const repoData = payload.data?.repository;
+    if (!repoData) return null;
+
+    // If token lacks read:project scope, GraphQL still returns repository data with
+    // projectItems=null and a FORBIDDEN error; we accept it cleanly and still parse labels!
+    const issues: IssueStatusItem[] = [];
+    const notFound: number[] = [];
+
+    for (const id of ids) {
+      const node = repoData[`i_${id}`];
+      if (!node || typeof node.number !== "number") {
+        notFound.push(id);
+        continue;
+      }
+      const state: "open" | "closed" =
+        String(node.state ?? "").toUpperCase() === "CLOSED" ? "closed" : "open";
+      const stateReason = normalizeStateReason(node.stateReason);
+      const labels = (node.labels?.nodes ?? [])
+        .map((n) => (typeof n?.name === "string" ? n.name : ""))
+        .filter(Boolean);
+      const projectStatus =
+        (node.projectItems?.nodes ?? [])
+          .map((item) => item?.fieldValueByName?.name)
+          .find((val): val is string => typeof val === "string" && val.trim().length > 0) ??
+        null;
+
+      issues.push({
+        number: node.number,
+        title: typeof node.title === "string" && node.title ? node.title : `#${node.number}`,
+        state,
+        stateReason,
+        projectStatus,
+        stage: deriveIssueStage({ state, stateReason, projectStatus, labels }),
+        url:
+          typeof node.url === "string" && node.url
+            ? node.url
+            : `https://github.com/${repo}/issues/${node.number}`,
+        updatedAt: typeof node.updatedAt === "string" ? node.updatedAt : null,
+        closedAt: typeof node.closedAt === "string" ? node.closedAt : null,
+      });
+    }
+
+    return { issues, notFound };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchSingleIssueRest(
   repo: string,
   issueId: number,
   headers: Record<string, string>,
@@ -119,13 +321,23 @@ async function fetchSingleIssue(
     return { status: "not_found" };
   }
 
+  const state: "open" | "closed" = data.state === "closed" ? "closed" : "open";
+  const stateReason = normalizeStateReason(data.state_reason);
+  const labels = Array.isArray(data.labels)
+    ? data.labels
+        .map((l) => (typeof l === "string" ? l : typeof l?.name === "string" ? l.name : ""))
+        .filter(Boolean)
+    : [];
+
   return {
     status: "ok",
     item: {
       number: data.number,
       title: typeof data.title === "string" ? data.title : `#${data.number}`,
-      state: data.state === "closed" ? "closed" : "open",
-      stateReason: typeof data.state_reason === "string" ? data.state_reason : null,
+      state,
+      stateReason,
+      projectStatus: null,
+      stage: deriveIssueStage({ state, stateReason, projectStatus: null, labels }),
       url:
         typeof data.html_url === "string" && data.html_url
           ? data.html_url
@@ -152,43 +364,44 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 
   const repo = env.FEEDBACK_REPO?.trim() || "428581985-cyber/keytrace-web";
   const token = env.GITHUB_TOKEN?.trim();
-  const headers = buildGitHubHeaders(token);
 
   try {
+    if (token) {
+      const gql = await fetchViaGraphQL(repo, ids, token);
+      if (gql != null) {
+        return jsonResponse(request, {
+          ok: true,
+          issues: gql.issues,
+          notFound: gql.notFound,
+        });
+      }
+    }
+
+    const headers = buildGitHubHeaders(token);
     const results = await Promise.all(
-      ids.map(async (id) => ({ id, result: await fetchSingleIssue(repo, id, headers) })),
+      ids.map(async (id) => ({ id, result: await fetchSingleIssueRest(repo, id, headers) })),
     );
 
     const issues: IssueStatusItem[] = [];
     const notFound: number[] = [];
-    let errorCount = 0;
+    let failedCount = 0;
 
-    for (const entry of results) {
-      if (entry.result.status === "ok") {
-        issues.push(entry.result.item);
-      } else if (entry.result.status === "not_found") {
-        notFound.push(entry.id);
+    for (const { id, result } of results) {
+      if (result.status === "ok") {
+        issues.push(result.item);
+      } else if (result.status === "not_found") {
+        notFound.push(id);
       } else {
-        errorCount += 1;
+        failedCount += 1;
       }
     }
 
-    if (issues.length === 0 && notFound.length === 0 && errorCount > 0) {
-      return jsonResponse(
-        request,
-        { ok: false, error: "github_api_error" },
-        502,
-        "no-store",
-      );
+    if (issues.length === 0 && notFound.length === 0 && failedCount > 0) {
+      return jsonResponse(request, { ok: false, error: "github_error" }, 502, "no-store");
     }
 
-    return jsonResponse(request, { ok: true, issues, notFound }, 200);
+    return jsonResponse(request, { ok: true, issues, notFound });
   } catch {
-    return jsonResponse(
-      request,
-      { ok: false, error: "upstream_unreachable" },
-      502,
-      "no-store",
-    );
+    return jsonResponse(request, { ok: false, error: "upstream_error" }, 502, "no-store");
   }
 };

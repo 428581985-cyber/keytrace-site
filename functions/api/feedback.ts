@@ -17,6 +17,7 @@ interface FeedbackEnvInfo {
 interface FeedbackPayload {
   category?: string;
   area?: string;
+  areas?: string[];
   title?: string;
   body?: string;
   contact?: string;
@@ -26,29 +27,43 @@ interface FeedbackPayload {
   locale?: string;
 }
 
-const VALID_CATEGORIES = new Set(["bug", "feature", "ime", "other"]);
+const VALID_CATEGORIES = new Set(["bug", "feature", "ux", "ime", "other"]);
 const CATEGORY_META: Record<string, { label: string; prefix: string; name: string }> = {
-  bug: { label: "bug", prefix: "[Bug]", name: "Bug 反馈" },
+  bug: { label: "bug", prefix: "[Bug]", name: "Bug 报告" },
   feature: { label: "enhancement", prefix: "[Feature]", name: "功能建议" },
+  ux: { label: "ux", prefix: "[UX]", name: "体验与界面" },
   ime: { label: "ime-support", prefix: "[IME]", name: "输入法 / 双拼" },
   other: { label: "feedback", prefix: "[Feedback]", name: "其他反馈" },
 };
 
 const VALID_AREAS = new Set([
-  "practice",
   "zh-ime",
+  "en",
+  "numbers",
+  "code",
+  "markdown",
   "desktop-monitor",
   "profile",
-  "website",
+  "settings-backup",
+  "appearance",
   "other",
+  // Legacy area keys kept for backwards compatibility
+  "practice",
+  "website",
 ]);
 const AREA_META: Record<string, { tag: string; name: string }> = {
-  practice: { tag: "[练习页]", name: "网页练习" },
-  "zh-ime": { tag: "[中文/双拼]", name: "中文输入与双拼" },
+  "zh-ime": { tag: "[中文/双拼]", name: "中文与双拼" },
+  en: { tag: "[英文练习]", name: "英文练习" },
+  numbers: { tag: "[数字练习]", name: "数字练习" },
+  code: { tag: "[代码练习]", name: "代码练习" },
+  markdown: { tag: "[Markdown]", name: "Markdown 练习" },
   "desktop-monitor": { tag: "[桌面监控]", name: "桌面监控端" },
-  profile: { tag: "[统计图表]", name: "统计与进度" },
+  profile: { tag: "[统计图表]", name: "统计与图表" },
+  "settings-backup": { tag: "[设置/备份]", name: "设置与备份" },
+  appearance: { tag: "[外观]", name: "外观" },
+  other: { tag: "[其他]", name: "其他" },
+  practice: { tag: "[练习页]", name: "网页练习" },
   website: { tag: "[官网]", name: "官网与下载" },
-  other: { tag: "[其他]", name: "其他板块" },
 };
 
 const ALLOWED_EXACT_ORIGINS = new Set([
@@ -179,10 +194,22 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     typeof payload.category === "string" && VALID_CATEGORIES.has(payload.category)
       ? payload.category
       : "other";
-  const area =
-    typeof payload.area === "string" && VALID_AREAS.has(payload.area)
-      ? payload.area
-      : null;
+  const rawAreas: string[] = [];
+  if (Array.isArray(payload.areas)) {
+    for (const item of payload.areas) {
+      if (typeof item === "string" && VALID_AREAS.has(item) && !rawAreas.includes(item)) {
+        rawAreas.push(item);
+      }
+    }
+  }
+  if (
+    rawAreas.length === 0 &&
+    typeof payload.area === "string" &&
+    VALID_AREAS.has(payload.area)
+  ) {
+    rawAreas.push(payload.area);
+  }
+  const area = rawAreas[0] ?? null;
   const rawTitle = cleanSingleLine(payload.title, 120);
   const body = cleanText(payload.body, 3000);
   const contact = cleanSingleLine(payload.contact, 120);
@@ -215,8 +242,14 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         : firstLine;
 
   const categoryMeta = CATEGORY_META[category] ?? CATEGORY_META.other;
-  const areaMeta = area ? AREA_META[area] : null;
-  const issueTitle = `${categoryMeta.prefix}${areaMeta ? areaMeta.tag : ""} ${derivedTitle}`;
+  const areaMetas = rawAreas
+    .map((key) => ({ key, meta: AREA_META[key] }))
+    .filter((entry): entry is { key: string; meta: { tag: string; name: string } } => Boolean(entry.meta));
+  const areaTags = areaMetas
+    .slice(0, 3)
+    .map((entry) => entry.meta.tag)
+    .join("");
+  const issueTitle = `${categoryMeta.prefix}${areaTags} ${derivedTitle}`;
   const labels = ["user-feedback", categoryMeta.label];
 
   const envInfo = payload.envInfo && typeof payload.envInfo === "object" ? payload.envInfo : {};
@@ -229,13 +262,17 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const viewport = cleanSingleLine(envInfo.viewport, 32);
 
   // Public issue body: NEVER include the user's raw contact info!
+  const areaLine =
+    areaMetas.length > 0
+      ? `- Areas: ${areaMetas.map((entry) => `\`${entry.key}\` (${entry.meta.name})`).join(", ")}`
+      : null;
   const publicLines = [
     body,
     "",
     "---",
     `**Submitted via ${source} (guest feedback)**`,
     `- Category: \`${category}\` (${categoryMeta.name})`,
-    areaMeta ? `- Area: \`${area}\` (${areaMeta.name})` : null,
+    areaLine,
     `- Locale: \`${locale}\``,
     pagePath ? `- Page: \`${pagePath}\`` : null,
     appVersion ? `- App Version: \`${appVersion}\`` : null,
