@@ -34,27 +34,66 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "KeyTrace",
-        "url": "https://keytrace.me/",
-        "description": "免费、开源、无广告的在线自适应打字练习网站，支持中文全拼、双拼、英文盲打、代码符号与数字键练习，并可选搭配 Windows 桌面端统计日常薄弱键位。",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Web, Windows, macOS, Linux",
-        "inLanguage": ["zh-CN", "en"],
-        "isAccessibleForFree": true,
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
-        "codeRepository": "https://github.com/428581985-cyber/keytrace-web",
-        "screenshot": "https://keytrace.me/og-cover.jpg",
-        "featureList": [
-          "中文全拼与 8 套内置双拼（含小鹤、自然码、微软、搜狗、首道及自定义双拼）",
-          "英文盲打、13 门编程语言代码符号与数字键位练习",
-          "自适应薄弱键位解锁与进度统计",
-          "可选 Windows 桌面端日常错键与停顿分析（零明文隐私架构）"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://keytrace.me/#website",
+            "name": "KeyTrace 打字练习",
+            "url": "https://keytrace.me/",
+            "inLanguage": ["zh-CN", "en"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://app.keytrace.me/#web-app",
+            "name": "KeyTrace Web",
+            "alternateName": "KeyTrace 打字练习",
+            "url": "https://app.keytrace.me/",
+            "description": "免费、开源、无广告的在线自适应打字练习网站，支持中文全拼、双拼、英文盲打、代码符号与数字键练习，网页版可全平台独立使用。",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web, Windows, macOS, Linux",
+            "inLanguage": ["zh-CN", "en"],
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+            "codeRepository": "https://github.com/428581985-cyber/keytrace-web",
+            "sameAs": [
+              "https://github.com/428581985-cyber/keytrace-web"
+            ],
+            "screenshot": "https://keytrace.me/og-cover.jpg",
+            "featureList": [
+              "中文全拼与 8 套内置双拼（含小鹤、自然码、微软、搜狗、首道及自定义双拼）",
+              "英文盲打、13 门编程语言代码符号与数字键位练习",
+              "自适应薄弱键位解锁与进度统计",
+              "网页版可单独使用，可选搭配 Windows 桌面端统计日常薄弱键位"
+            ],
+            "isRelatedTo": {
+              "@id": "https://github.com/428581985-cyber/keytrace#desktop-collector"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://github.com/428581985-cyber/keytrace#desktop-collector",
+            "name": "KeyTrace Desktop",
+            "url": "https://github.com/428581985-cyber/keytrace",
+            "description": "可选的 Windows 桌面端日常按键与错键统计工具，仅在内存中完成归因并在本机保存脱敏键位汇总，配合 KeyTrace Web 将日常弱键带入练习。",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Windows 10, Windows 11",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "license": "https://opensource.org/license/mit",
+            "codeRepository": "https://github.com/428581985-cyber/keytrace",
+            "sameAs": [
+              "https://github.com/428581985-cyber/keytrace"
+            ]
+          }
         ]
       }
     </script>

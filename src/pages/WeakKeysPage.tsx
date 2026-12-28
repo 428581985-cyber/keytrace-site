@@ -10,7 +10,7 @@ import {
   Target,
   Timer,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { TopicPageLayout } from "../components/TopicPageLayout";
 
 const APP_URL = "https://app.keytrace.me/";
@@ -159,6 +159,19 @@ function SectionHeading({
 }
 
 export function WeakKeysPage() {
+  const [allowLoopVideo, setAllowLoopVideo] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return;
+    }
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setAllowLoopVideo(!mq.matches);
+    update();
+    mq.addEventListener?.("change", update);
+    return () => mq.removeEventListener?.("change", update);
+  }, []);
+
   return (
     <TopicPageLayout activeTopic="weak-keys" breadcrumbLabel="日常错键分析">
       {/* ── Hero ───────────────────────────────────────────────────────── */}
@@ -314,6 +327,135 @@ export function WeakKeysPage() {
               </span>
               真实工作退格率：练习里「几乎全对」，一到写代码和发消息就频频回删。这不是手笨，而是合成题库的键位分布与真实输入差得太远，练出来的手感无法迁移到真正的痛点键上。
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Section 1.5: concrete L-key worked example ─────────────────── */}
+      <section
+        className="border-b py-12 sm:py-20"
+        style={{ borderColor: "var(--border-subtle)" }}
+      >
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+          <SectionHeading
+            id="loop-example"
+            eyebrow="直观示例"
+            title="日常打字如何影响下一轮练习？"
+            lead="以 L 键为例：如果平时输入时这颗键经常按错或击键偏慢，经过过滤后它会在下一轮选题里获得更高抽样权重——含 L 的单词或汉字更容易被选中。"
+          />
+
+          <div className="mt-7 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <figure
+              className="lg:col-span-7 overflow-hidden border"
+              style={{
+                backgroundColor: "var(--bg-surface)",
+                borderColor: "var(--border-strong)",
+                boxShadow: "var(--shadow-stage)",
+              }}
+            >
+              <div className="relative aspect-[3/2] w-full bg-[#0f1312]">
+                {allowLoopVideo ? (
+                  <video
+                    src="/media/weak-key-loop.mp4"
+                    poster="/media/weak-key-loop-poster.webp"
+                    width={1440}
+                    height={960}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label="示意图：日常打字里 L 键容易按错或偏慢，系统提高 L 键抽样权重后，下一轮练习更容易选中 fellow、partially、politely 等含 L 的单词。"
+                    className="block h-full w-full object-cover"
+                  />
+                ) : (
+                  <img
+                    src="/media/weak-key-loop-poster.webp"
+                    width={1440}
+                    height={960}
+                    loading="eager"
+                    decoding="async"
+                    alt="示意图：日常打字里 L 键容易按错或偏慢，系统提高 L 键抽样权重后，下一轮练习更容易选中 fellow、partially、politely 等含 L 的单词。"
+                    className="block h-full w-full object-cover"
+                  />
+                )}
+              </div>
+              <figcaption
+                className="border-t px-4 py-3 text-xs sm:text-sm leading-relaxed text-[var(--text-muted)]"
+                style={{ borderColor: "var(--border-subtle)" }}
+              >
+                机制示意：图中 <span className="font-mono text-[var(--text-secondary)]">1.8×</span>{" "}
+                与 <span className="font-mono text-[var(--text-secondary)]">fellow · partially · politely</span>{" "}
+                用于演示权重变化，实际抽样会按你的按键统计动态调整，不会机械重复同一颗键。
+              </figcaption>
+            </figure>
+
+            <div className="lg:col-span-5 flex flex-col gap-4">
+              <div
+                className="border p-5"
+                style={{
+                  backgroundColor: "var(--bg-surface)",
+                  borderColor: "var(--border-strong)",
+                }}
+              >
+                <div className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-emerald)]">
+                  方式一 · 单独用网页版
+                </div>
+                <h3 className="mt-2 text-lg font-bold text-[var(--text-primary)]">
+                  不装桌面端也能自适应调整
+                </h3>
+                <p className="mt-2 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
+                  macOS、Linux、Windows 打开浏览器就能练。网页版会按你当前练习里的击键速度与准确率，在下一轮选题时自动加重偏慢或常错键位，无需安装任何后台程序。
+                </p>
+              </div>
+
+              <div
+                className="border p-5"
+                style={{
+                  backgroundColor: "var(--bg-surface)",
+                  borderColor: "var(--border-strong)",
+                }}
+              >
+                <div className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-blue)]">
+                  方式二 · 可选 Windows 桌面端
+                </div>
+                <h3 className="mt-2 text-lg font-bold text-[var(--text-primary)]">
+                  把日常真实弱键带进练习
+                </h3>
+                <p className="mt-2 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
+                  桌面端在后台过滤改措辞、思考停顿与非打字场景，只保留脱敏后的键位统计数字。下次打开{" "}
+                  <span className="font-mono text-[13px] text-[var(--text-primary)]">
+                    app.keytrace.me
+                  </span>{" "}
+                  时读取本机统计，在下一轮选题时生效，不含任何输入原文。
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={APP_URL}
+                  target="_blank"
+                  rel="noopener"
+                  className="cta-primary inline-flex items-center justify-center gap-2 rounded-[2px] px-5 py-2.5 text-sm font-semibold"
+                >
+                  <Play className="h-4 w-4" aria-hidden="true" />
+                  <span>立即在线练习</span>
+                </a>
+                <a
+                  href={DOWNLOAD_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="keycap-btn inline-flex items-center justify-center gap-2 rounded-[2px] border px-4 py-2.5 text-sm font-medium text-[var(--text-primary)]"
+                  style={{
+                    backgroundColor: "var(--bg-surface)",
+                    borderColor: "var(--border-strong)",
+                  }}
+                >
+                  <Download className="h-4 w-4 text-[var(--accent-emerald)]" aria-hidden="true" />
+                  <span>下载 Windows 桌面端</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
