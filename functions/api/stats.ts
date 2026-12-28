@@ -66,7 +66,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
          COUNT(DISTINCT CASE WHEN event = 'lesson_complete' THEN anon_id END) AS activated_typists,
          COUNT(CASE WHEN event = 'lesson_complete' THEN 1 END) AS total_lessons,
          COALESCE(SUM(CASE WHEN event = 'lesson_complete' THEN duration_sec ELSE 0 END), 0) AS total_practice_sec
-       FROM events WHERE ts >= ?`,
+       FROM events
+       WHERE event IN ('site_visit', 'cta_practice', 'cta_download', 'app_visit', 'lesson_complete')
+         AND ts >= ?`,
     )
       .bind(sinceSec)
       .first<Record<string, number>>(),
@@ -80,7 +82,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
          COUNT(DISTINCT CASE WHEN event = 'lesson_complete' THEN anon_id END) AS active_typists,
          COUNT(CASE WHEN event = 'lesson_complete' THEN 1 END) AS lessons,
          ROUND(COALESCE(SUM(CASE WHEN event = 'lesson_complete' THEN duration_sec ELSE 0 END), 0) / 60.0, 1) AS practice_min
-       FROM events WHERE ts >= ?
+       FROM events
+       WHERE event IN ('site_visit', 'cta_practice', 'cta_download', 'app_visit', 'lesson_complete')
+         AND ts >= ?
        GROUP BY day_cst ORDER BY day_cst ASC`,
     )
       .bind(sinceSec)
