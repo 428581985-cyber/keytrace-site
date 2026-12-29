@@ -15,7 +15,7 @@ export interface TopicPageLayoutProps {
 
 const APP_URL = "https://app.keytrace.me/";
 const REPO_URL = "https://github.com/428581985-cyber/keytrace-web";
-const DOWNLOAD_URL = "https://github.com/428581985-cyber/keytrace/releases/latest";
+const DOWNLOAD_URL = "https://keytrace.me/api/download";
 
 const TOPIC_LINKS: Array<{ id: TopicId; href: string; label: string }> = [
   { id: "weak-keys", href: "/weak-keys/", label: "日常错键分析" },

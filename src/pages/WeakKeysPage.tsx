@@ -14,7 +14,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import { TopicPageLayout } from "../components/TopicPageLayout";
 
 const APP_URL = "https://app.keytrace.me/";
-const DOWNLOAD_URL = "https://github.com/428581985-cyber/keytrace/releases/latest";
+const DOWNLOAD_URL = "https://keytrace.me/api/download";
 const REPO_URL = "https://github.com/428581985-cyber/keytrace-web";
 const WHITEPAPER_URL =
   "https://github.com/428581985-cyber/keytrace-web/blob/main/docs/ALGORITHMS.md";
