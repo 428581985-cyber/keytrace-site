@@ -308,7 +308,9 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         `- **Contact**: ${contact}`,
         publicRes.html_url ? `- **Public Issue**: ${publicRes.html_url}` : null,
         `- **Category**: \`${category}\` (${categoryMeta.name})`,
-        areaMeta ? `- **Area**: \`${area}\` (${areaMeta.name})` : null,
+        areaMetas.length > 0
+          ? `- **Areas**: ${areaMetas.map((entry) => `\`${entry.key}\` (${entry.meta.name})`).join(", ")}`
+          : null,
         `- **Source**: \`${source}\` (\`${locale}\`)`,
         "",
         "### Problem Excerpt",
