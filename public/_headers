@@ -1,3 +1,20 @@
+/
+  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
+  Link: </media/keytrace-official-poster.webp>; rel=preload; as=image
+
+/en/
+  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
+  Link: </media/keytrace-official-poster.webp>; rel=preload; as=image
+
+/weak-keys/
+  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
+
+/chinese-typing/
+  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
+
+/shuangpin/*
+  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
