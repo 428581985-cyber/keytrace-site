@@ -1,4 +1,4 @@
-import { Github, Languages, MessageSquarePlus, Moon, Star, Sun } from "lucide-react";
+import { ExternalLink, Github, Languages, MessageSquarePlus, Moon, Star, Sun } from "lucide-react";
 import {
   formatStarCount,
   STAR_DISPLAY_THRESHOLD,
@@ -7,13 +7,14 @@ import {
 import type { Theme } from "../hooks/useTheme";
 import { useI18n } from "../i18n";
 
+const ISSUES_URL = "https://github.com/428581985-cyber/keytrace-web/issues";
+
 interface NavbarProps {
   theme: Theme;
   onToggleTheme: () => void;
-  onOpenFeedback: () => void;
 }
 
-export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const { locale, copy } = useI18n();
   const targetLocaleHref = locale === "zh" ? "/en/" : "/";
   const targetLocaleHrefLang = locale === "zh" ? "en" : "zh-CN";
@@ -119,9 +120,10 @@ export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
             )}
           </a>
 
-          <button
-            type="button"
-            onClick={onOpenFeedback}
+          <a
+            href={ISSUES_URL}
+            target="_blank"
+            rel="noreferrer"
             className="keycap-btn inline-flex h-8 sm:h-9 items-center gap-1 sm:gap-1.5 rounded-[2px] border px-2 sm:px-3.5 text-xs sm:text-sm font-medium whitespace-nowrap"
             style={{
               backgroundColor: "var(--accent-emerald-soft)",
@@ -131,7 +133,8 @@ export function Navbar({ theme, onToggleTheme, onOpenFeedback }: NavbarProps) {
           >
             <MessageSquarePlus className="h-3.5 w-3.5 shrink-0" />
             <span>{copy.nav.feedback}</span>
-          </button>
+            <ExternalLink className="hidden sm:inline h-3 w-3 shrink-0 opacity-75" />
+          </a>
         </div>
       </div>
     </header>

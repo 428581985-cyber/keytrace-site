@@ -1,7 +1,6 @@
 import { ArrowDownToLine, ChevronRight, ExternalLink, Moon, Play, Star, Sun } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { useTheme } from "../hooks/useTheme";
-import { FeedbackModal } from "./FeedbackModal";
 import { Footer } from "./Footer";
 
 export type TopicId = "weak-keys" | "chinese-typing" | "shuangpin";
@@ -38,7 +37,6 @@ export function TopicPageLayout({
   children,
 }: TopicPageLayoutProps) {
   const { theme, toggleTheme } = useTheme();
-  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   const themeLabel = theme === "dark" ? "切换浅色主题" : "切换深色主题";
 
@@ -255,8 +253,7 @@ export function TopicPageLayout({
         </div>
       </section>
 
-      <Footer onOpenFeedback={() => setFeedbackOpen(true)} />
-      <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+      <Footer />
     </div>
   );
 }

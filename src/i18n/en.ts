@@ -182,7 +182,7 @@ export const enCopy: SiteCopy = {
       },
       {
         title: "Clear online & feedback boundaries",
-        desc: "The hosted web app tracks only anonymous visit/lesson counts (zero keystrokes or text). Guest feedback needs no GitHub login — issue descriptions are public while optional contact details are stored privately.",
+        desc: "The hosted web app tracks only anonymous visit/lesson counts (zero keystrokes or text). Bug reports and feature requests are tracked publicly on keytrace-web GitHub Issues (in-app guest feedback keeps optional contact details private).",
       },
     ],
     avNote:
@@ -308,52 +308,6 @@ export const enCopy: SiteCopy = {
           "KeyTrace Web is a fork and derivative work of aradzie/keybr.com licensed under GNU AGPL-3.0, while the standalone Windows collector (keytrace) is independently authored under the MIT License. Both repositories and our full algorithm whitepaper are open on GitHub.",
       },
     ],
-  },
-  feedbackModal: {
-    title: "Send Feedback",
-    subtitle: "No sign-in required — drop an idea or issue directly.",
-    categoryLabel: "Category",
-    categoryOptions: [
-      { value: "bug", label: "Bug" },
-      { value: "feature", label: "Feature" },
-      { value: "ime", label: "IME & Pinyin" },
-      { value: "other", label: "Other" },
-    ],
-    areaLabel: "Area",
-    areaOptions: [
-      { value: "practice", label: "Practice" },
-      { value: "zh-ime", label: "Chinese & IME" },
-      { value: "desktop-monitor", label: "Desktop Monitor" },
-      { value: "profile", label: "Stats" },
-      { value: "website", label: "Website" },
-      { value: "other", label: "Other" },
-    ],
-    bodyLabel: "Suggestion or issue *",
-    bodyPlaceholder: "Tell us what you'd like to see or what went wrong...",
-    bodyPrivacyNotice:
-      "Issue descriptions are posted publicly on GitHub Issues — please avoid including personal details.",
-    contactLabel: "Contact (optional · maintainer only)",
-    contactPlaceholder: "Email / GitHub handle (optional)",
-    contactPrivacyHint:
-      "Never shown in the public GitHub Issue — stored privately for follow-up only.",
-    envNote:
-      "Non-personal environment info (page, OS/browser) is attached automatically — zero typing content.",
-    submit: "Submit Feedback",
-    submitting: "Submitting...",
-    successTitle: "Feedback received",
-    successDesc: "Thank you! Your feedback is now tracked on our public list.",
-    successContactSaved:
-      "Your contact details were stored privately in the maintainer-only repo — never shown in any public Issue.",
-    viewIssue: "View Issue",
-    close: "Close",
-    fallbackGithub: "Open on GitHub",
-    errors: {
-      invalid_body: "Please write at least 4 characters.",
-      rate_limited: "Too many submissions right now. Please try again in 10 minutes.",
-      server_not_configured:
-        "Feedback backend token is not active yet. Please open an issue on GitHub instead.",
-      generic: "Submission failed. Please try again later.",
-    },
   },
   footer: {
     tagline: "Let everyday typing shape your next drill · Cross-platform adaptive trainer & optional Windows attribution.",

@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { FeedbackModal } from "../components/FeedbackModal";
+import { useEffect } from "react";
 import { Footer } from "../components/Footer";
 import { LiveKeyHud } from "../components/LiveKeyHud";
 import { Navbar } from "../components/Navbar";
@@ -15,7 +14,6 @@ import { trackSiteEvent } from "../utils/telemetry";
 
 export function HomePage() {
   const { theme, toggleTheme } = useTheme();
-  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   useEffect(() => {
     trackSiteEvent("site_visit");
@@ -23,11 +21,7 @@ export function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onOpenFeedback={() => setFeedbackOpen(true)}
-      />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main className="flex-1">
         <HeroSection theme={theme} />
         <AttributionSection />
@@ -37,9 +31,8 @@ export function HomePage() {
         <DownloadSection />
         <FaqSection />
       </main>
-      <Footer onOpenFeedback={() => setFeedbackOpen(true)} />
+      <Footer />
       <LiveKeyHud />
-      <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
     </div>
   );
 }

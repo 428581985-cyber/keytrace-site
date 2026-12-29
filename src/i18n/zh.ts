@@ -1,15 +1,3 @@
-/** Feedback categories accepted by POST /api/feedback. */
-export type FeedbackCategory = "bug" | "feature" | "ime" | "other";
-
-/** Board / section a feedback entry points at, accepted by POST /api/feedback. */
-export type FeedbackArea =
-  | "practice"
-  | "zh-ime"
-  | "desktop-monitor"
-  | "profile"
-  | "website"
-  | "other";
-
 export type PracticeModeId = "quanpin" | "shuangpin" | "english" | "code" | "numbers";
 
 export interface SiteCopy {
@@ -161,35 +149,6 @@ export interface SiteCopy {
       question: string;
       answer: string;
     }>;
-  };
-  feedbackModal: {
-    title: string;
-    subtitle: string;
-    categoryLabel: string;
-    categoryOptions: Array<{ value: FeedbackCategory; label: string }>;
-    areaLabel: string;
-    areaOptions: Array<{ value: FeedbackArea; label: string }>;
-    bodyLabel: string;
-    bodyPlaceholder: string;
-    bodyPrivacyNotice: string;
-    contactLabel: string;
-    contactPlaceholder: string;
-    contactPrivacyHint: string;
-    envNote: string;
-    submit: string;
-    submitting: string;
-    successTitle: string;
-    successDesc: string;
-    successContactSaved: string;
-    viewIssue: string;
-    close: string;
-    fallbackGithub: string;
-    errors: {
-      invalid_body: string;
-      rate_limited: string;
-      server_not_configured: string;
-      generic: string;
-    };
   };
   footer: {
     tagline: string;
@@ -379,7 +338,7 @@ export const zhCopy: SiteCopy = {
       },
       {
         title: "在线统计与反馈边界透明",
-        desc: "公网在线版仅做匿名访问与练习局数统计，绝不收集按键或文字内容；意见反馈免 GitHub 账号提交，问题正文会公开至 GitHub Issues，选填联系方式单独私密保存。",
+        desc: "公网在线版仅做匿名访问与练习局数统计，绝不收集按键或文字内容；问题与建议统一在 keytrace-web GitHub Issues 公开追踪（练习页内置入口亦支持免登录提交，选填联系方式单独私密保存）。",
       },
     ],
     avNote:
@@ -505,47 +464,6 @@ export const zhCopy: SiteCopy = {
           "KeyTrace Web 基于开源项目 aradzie/keybr.com 进行深度扩展与重构，遵循 GNU AGPL-3.0 开源协议发布；Windows 桌面端 keytrace 为独立编写的配套程序，采用 MIT 协议开源。两套仓库源码与算法白皮书都在 GitHub 上完全公开。",
       },
     ],
-  },
-  feedbackModal: {
-    title: "意见反馈",
-    subtitle: "无需登录账号，直接写下想法或遇到的问题。",
-    categoryLabel: "反馈类型",
-    categoryOptions: [
-      { value: "bug", label: "Bug 反馈" },
-      { value: "feature", label: "功能建议" },
-      { value: "ime", label: "输入法与双拼" },
-      { value: "other", label: "其他" },
-    ],
-    areaLabel: "涉及板块",
-    areaOptions: [
-      { value: "practice", label: "网页练习" },
-      { value: "zh-ime", label: "中文与双拼" },
-      { value: "desktop-monitor", label: "桌面监控端" },
-      { value: "profile", label: "统计图表" },
-      { value: "website", label: "官网与下载" },
-      { value: "other", label: "其他" },
-    ],
-    bodyLabel: "你的建议 / 遇到的问题 *",
-    bodyPlaceholder: "随便说几句就行：想要什么功能、哪里不好用、什么输入法有问题...",
-    bodyPrivacyNotice: "问题内容将公开至 GitHub Issues，请勿在描述中填写个人隐私。",
-    contactLabel: "联系方式（选填 · 仅开发者私密可见）",
-    contactPlaceholder: "邮箱 / 微信号 / QQ / GitHub（可留空）",
-    contactPrivacyHint: "绝不会公开在 GitHub Issue 中，仅用于开发者联系回复你。",
-    envNote: "提交时将自动附带非隐私环境信息（页面路径、系统与浏览器），不含任何打字内容。",
-    submit: "提交反馈",
-    submitting: "正在提交...",
-    successTitle: "已收到你的反馈",
-    successDesc: "感谢反馈，这条建议已经进入开发清单。",
-    successContactSaved: "你的联系方式已加密保存至开发者私有仓库，仅开发者本人可见，不会公开在任何 Issue 中。",
-    viewIssue: "查看详情",
-    close: "完成关闭",
-    fallbackGithub: "去 GitHub 提交",
-    errors: {
-      invalid_body: "请至少写 4 个字再提交。",
-      rate_limited: "提交太频繁啦，请 10 分钟后再试。",
-      server_not_configured: "后端暂未生效 GITHUB_TOKEN，请先点左下角去 GitHub 提交。",
-      generic: "提交失败，请稍后重试。",
-    },
   },
   footer: {
     tagline: "让日常打字决定下一次练什么 · 全平台自适应打字训练与 Windows 可选弱键归因。",

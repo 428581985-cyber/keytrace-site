@@ -6,11 +6,9 @@ import {
 } from "../hooks/useRepoStars";
 import { useI18n } from "../i18n";
 
-interface FooterProps {
-  onOpenFeedback: () => void;
-}
+const ISSUES_URL = "https://github.com/428581985-cyber/keytrace-web/issues";
 
-export function Footer({ onOpenFeedback }: FooterProps) {
+export function Footer() {
   const { copy } = useI18n();
   const stars = useRepoStars();
   const showStarCount = stars !== null && stars >= STAR_DISPLAY_THRESHOLD;
@@ -89,9 +87,10 @@ export function Footer({ onOpenFeedback }: FooterProps) {
                 </span>
               )}
             </a>
-            <button
-              type="button"
-              onClick={onOpenFeedback}
+            <a
+              href={ISSUES_URL}
+              target="_blank"
+              rel="noreferrer"
               className="keycap-btn inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-sm font-medium text-[var(--text-primary)]"
               style={{
                 backgroundColor: "var(--bg-elevated)",
@@ -100,7 +99,8 @@ export function Footer({ onOpenFeedback }: FooterProps) {
             >
               <MessageSquarePlus className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
               <span>{copy.footer.feedback}</span>
-            </button>
+              <ExternalLink className="h-3 w-3 text-[var(--text-muted)]" />
+            </a>
           </div>
         </div>
 
